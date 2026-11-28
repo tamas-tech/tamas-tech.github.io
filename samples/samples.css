@@ -3102,7 +3102,9 @@ table#penttbl .animkeplet {
 
 #shouth2zetabtn,
 #shouth2vecbtn,
-#shouthregbtn {
+#shouthregbtn,
+#kimutatasbtn,
+#shouthbtnreg {
     cursor: pointer;
     border: 1px solid #888;
     padding: 5px;
