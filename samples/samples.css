@@ -3116,8 +3116,13 @@ table#penttbl .animkeplet {
     color: #0e01a4;
     width: fit-content;
     padding: 0 2px;
-    font-size: 60%;
+    font-size: 80%;
     vertical-align: middle;
+}
+
+#kimutatasbtn {
+    font-size: 100%;
+    padding: 0 6px;
 }
 
 .setregtok {
