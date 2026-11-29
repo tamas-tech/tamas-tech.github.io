@@ -34,6 +34,7 @@ var colorvar = 0;
 
 const shouth2zetabtn = "<table width='100%' id='detTable' style='cursor:pointer;background-color:transparent;width: fit-content;'><tr class='parent'><td style='padding:0 50px 0 10px;border: 1px solid #999;border-radius: 10px;display: inline-block;' onclick='toggleTableRow_det(this)'>...<span id='ddcimke' style='margin-left:20px;'></span></td></tr><tr class='child' style='display: none;'><td><div style='border-top: 1px solid #c4c4c4;padding:3px 0 5px 0;width: 100%;'><button id='shouth2zetabtn'  onclick='shouth2zeta();'> &rightarrow;&nbsp;&zeta;(...)</button><div class='setregtok'><label for='onlyPari'>Pari</label><input type='checkbox' name='onlyPari' id='onlyPari' style='height:20px;width:20px;vertical-align:middle;margin-right:10px;'><label for='tdern' style='vertical-align:middle;margin-right:3px;'>t(sec)</label><input type='number' id='tdern' value='4' min='0' step='0.1' name='tdern' style='width:50px;margin-right:10px;vertical-align: middle;'></div></div><div class='setregtok' style='border-top: 1px solid #c4c4c4;padding-top: 3px;width: 100%;padding-bottom: 3px;'><button id='shouthregbtn' onclick='shouthReg();'>reg( )</button><label>reg<sup>10</sup><sub><span class='shstlabel'>⧢</span></sub></label><label class='switch' style='bottom:2px;margin:0 6px 0 4px;'><input id='zetaregsht' type='checkbox'><span class='slider round'></span></label><label style='margin-right:20px;'>reg<sup>10</sup><sub><span class='shstlabel'>∗</span></sub></label></div><div style='border-top: 1px solid #c4c4c4;padding-top: 3px;padding-bottom:3px;width: 100%'><button id='shouth2vecbtn' onclick='shouth2vec();'> &rightarrow;&nbsp;(3,2...)</button><button id='kimutatasbtn' onclick='shouthKimutatas();'>&#x25A4;</button><button id='shouthbtnreg' onclick='shouth2reg();' style='padding: 1px 3px 6px 4px;'>( )<sup>reg</sup></button></div></td></tr></table>"
 
+
 var zetareg = false;
 var reghely = "stuffle";
 
@@ -126,6 +127,37 @@ function undoStore() {
     $('.storeback[data-back=' + n + ']').addClass('dumb');
 };
 
+function storeUpdindx(indx) {
+    $('#pzoutr,#tarnyil').remove();
+    shtuffleW();
+    Store["v" + indx] = [...curr_v];
+    Store["txt" + indx] = curr_txt;
+    Store["fej" + indx] = storefej;
+    Store["state" + indx] = makeParamObj();
+
+    $('.lastviewer[data-view=' + indx + ']').html(Store["txt" + indx]);
+    $('.lastprebtn:nth(' + (indx - 1) + ')').html((Store["fej" + indx] + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/>") || "&#x2205;");
+    $('.lastprebtn:nth(' + (indx - 1) + ')').after('<span id="tarnyil">◀</span>');
+    var w = []
+    var txt = "";
+    for (var j = 1; j <= Store.n; j++)
+        w.push(Store["v" + j])
+    w = strList_Ov(_.flatten(w));
+    if (document.getElementById("xymonom").checked)
+        txt += formazxyMonom(w);
+    else
+        txt += formazxyV(w, true, true);
+    $('#lastprev').html(txt);
+    $('button.store2w1,button.store2w2').on('click', function(e) { e.stopPropagation(); });
+    $('input.tarcheckbox').on('click input', function(e) { e.stopPropagation(); });
+    lasttarcel = tarcel;
+    tarcel = 0;
+    $('#tarcelkij').removeClass('shown').html(tarcel);
+    const kij = $('.lastviewer[data-view=' + indx + ']');
+    kij.addClass('villbgdark');
+    setTimeout(() => { kij.removeClass('villbgdark'); }, 500);
+};
+
 function updOpenedStore() {
     if ($("#shoutstore").css("display") == "block") {
         var n = Store.n * 1;
@@ -138,8 +170,8 @@ function updOpenedStore() {
         if (L == 2) {
             $('.lastviewer[data-view="2"]').html(Store.txt2);
             $('.lastviewer[data-view="1"]').html(Store.txt1);
-            $('.lastprebtn:nth(1)').html(Store.fej2 || "&#x2205;");
-            $('.lastprebtn:nth(0)').html(Store.fej1 || "&#x2205;");
+            $('.lastprebtn:nth(1)').html((Store.fej2 + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/>") || "&#x2205;");
+            $('.lastprebtn:nth(0)').html((Store.fej1 + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/>") || "&#x2205;");
             var w = strList_Ov(_.flatten([Store.v1, Store.v2.map(y => [Fraction(y[0]).mul(Fraction(-1)), y[1]])]));
             if (document.getElementById("xymonom").checked)
                 txt += formazxyMonom(w);
@@ -148,7 +180,7 @@ function updOpenedStore() {
             txt = txt.replace("undefined", "")
             $('#lastprev').html(txt);
         } else {
-            $('.lastprebtn:nth(' + (n - 1) + ')').html(Store["fej" + n] || "&#x2205;");
+            $('.lastprebtn:nth(' + (n - 1) + ')').html((Store["fej" + n] + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/>") || "&#x2205;");
             var w = []
             var txt = "";
             for (var j = 1; j <= n; j++)
@@ -159,49 +191,78 @@ function updOpenedStore() {
             else
                 txt += formazxyV(w, true, true);
             $('#lastprev').html(txt);
-        }
+        };
+        $('button.store2w1,button.store2w2').on('click', function(e) { e.stopPropagation(); });
+        $('input.tarcheckbox').on('click input', function(e) { e.stopPropagation(); });
     };
+};
+
+var tarcel = 0;
+var lasttarcel = 0;
+
+function settarcel(e) {
+    console.log(e.checked)
+    $('input.tarcheckbox.act').attr('checked', false);
+    $('input.tarcheckbox.act').removeClass('act');
+    if (e.checked) {
+        $(e).addClass('act');
+        tarcel = $(e).parent().prev().attr('data-back');
+        $('#tarcelkij').addClass('shown').html(tarcel);
+        $("#storeinbtn").removeClass('dumb');
+    } else {
+        $(e).removeClass('act');
+        tarcel = 0;
+        $('#tarcelkij').removeClass('shown').html(tarcel);
+    }
 };
 
 function shiftStore() {
     //$(btn).removeClass('dumb');
-    const L = Store.L * 1;
-    const n = Store.n * 1;
-    if (L == 2) {
-        /* Store.v1 = [...Store.v2];
-        Store.v2 = [...curr_v];
-        Store.txt1 = Store.txt2;
-        Store.txt2 = curr_txt;
-        Store.fej1 = Store.fej2;
-        Store.fej2 = storefej; */
-        Store.v2 = [...Store.v1];
-        Store.v1 = [...curr_v];
-        Store.txt2 = Store.txt1;
-        Store.txt1 = curr_txt;
-        Store.fej2 = Store.fej1;
-        Store.fej1 = storefej;
-        Store.state2 = {...Store.state1 };
-        Store.state1 = makeParamObj();
-        if (n < L)
+    if (tarcel == 0) {
+        const L = Store.L * 1;
+        const n = Store.n * 1;
+        if (L == 2) {
+            /* Store.v1 = [...Store.v2];
+            Store.v2 = [...curr_v];
+            Store.txt1 = Store.txt2;
+            Store.txt2 = curr_txt;
+            Store.fej1 = Store.fej2;
+            Store.fej2 = storefej; */
+            Store.v2 = [...Store.v1];
+            Store.v1 = [...curr_v];
+            Store.txt2 = Store.txt1;
+            Store.txt1 = curr_txt;
+            Store.fej2 = Store.fej1;
+            Store.fej1 = storefej;
+            Store.state2 = {...Store.state1 };
+            Store.state1 = makeParamObj();
+            if (n < L)
+                Store.n++;
+            updOpenedStore();
+            $('#shouth').addClass('villbgdark');
+            setTimeout(() => {
+                $('#shouth').removeClass('villbgdark');
+            }, 300);
+        } else if (n == L) {
+            return;
+        } else if (n < L) {
+            Store["v" + (n + 1)] = [...curr_v];
+            Store["txt" + (n + 1)] = curr_txt;
+            Store["fej" + (n + 1)] = storefej;
+            Store["state" + (n + 1)] = makeParamObj();
             Store.n++;
-        updOpenedStore();
-        $('#shouth').addClass('villbgdark');
-        setTimeout(() => {
-            $('#shouth').removeClass('villbgdark');
-        }, 300);
-    } else if (n == L) {
-        return;
-    } else if (n < L) {
-        Store["v" + (n + 1)] = [...curr_v];
-        Store["txt" + (n + 1)] = curr_txt;
-        Store["fej" + (n + 1)] = storefej;
-        Store["state" + (n + 1)] = makeParamObj();
-        Store.n++;
-        updOpenedStore();
-        $('#shouth').addClass('villbgdark');
-        setTimeout(() => { $('#shouth').removeClass('villbgdark') }, 300);
-    };
-    updLstore();
+            updOpenedStore();
+            $('#shouth').addClass('villbgdark');
+            setTimeout(() => { $('#shouth').removeClass('villbgdark') }, 300);
+        };
+        $('#pzoutr,#tarnyil').remove();
+        lasttarcel = n + 1;
+        tarcel = 0;
+        if (lasttarcel > 0)
+            $('.lastprebtn:nth(' + (lasttarcel - 1) + ')').after('<span id="tarnyil">◀</span>');
+        updLstore();
+    } else
+        storeUpdindx(tarcel);
 };
 
 function inStore(v, txt) {
@@ -257,7 +318,7 @@ function tglStore(e) {
             dumb1 = "";
         if (stxt2.length > 0)
             dumb2 = "";
-        txt += "<span class='storeback" + dumb1 + "' onclick='storeBack(this);' data-back='1'>A legutóbbi (<b>1</b>)</span> <span class='lastprebtn' onclick='tglLast(" + 1 + ");'>" + (Store.fej1 || "&#x2205;") + "</span><br/><div class='lastviewer shown' data-view='1'>" + (stxt1 || "()") + "</div><span class='storeback" + dumb2 + "' onclick='storeBack(this);' data-back='2'>és az azt megelöző (<b>2</b>)</span><span class='lastprebtn' onclick='tglLast(" + 2 + ");'>" + (Store.fej2 || "&#x2205;") + "</span><br/><div class='lastviewer shown' data-view='2'>" + (stxt2 || "()") + "</div><br/> két kimenet különbsége: <span class='lastprebtn' style='background-color: #ffcbcb;' onclick='tglLastPrev();'>(<b>1</b>) - (<b>2</b>)</span><div id='lastprev' class='shown'>";
+        txt += "<span class='storeback" + dumb1 + "' onclick='storeBack(this);' data-back='1'>A legutóbbi (<b>1</b>)</span> <span class='lastprebtn' onclick='tglLast(" + 1 + ");'>" + (Store.fej1 || "&#x2205;") + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/></span><br/><div class='lastviewer shown' data-view='1'>" + (stxt1 || "()") + "</div><span class='storeback" + dumb2 + "' onclick='storeBack(this);' data-back='2'>és az azt megelöző (<b>2</b>)</span><span class='lastprebtn' onclick='tglLast(" + 2 + ");'>" + (Store.fej2 || "&#x2205;") + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/></span><br/><div class='lastviewer shown' data-view='2'>" + (stxt2 || "()") + "</div><br/> két kimenet különbsége: <span class='lastprebtn' style='background-color: #ffcbcb;' onclick='tglLastPrev();'>(<b>1</b>) - (<b>2</b>)<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button></span><div id='lastprev' class='shown'>";
         var w = strList_Ov(_.flatten([Store.v1, Store.v2.map(y => [Fraction(y[0]).mul(Fraction(-1)), y[1]])]));
     } else if (L > 2) {
         $(e).html("&#128449;");
@@ -267,9 +328,9 @@ function tglStore(e) {
             var dumb = " dumb";
             if (stxt.length > 0)
                 dumb = "";
-            txt += "<span class='storeback" + dumb + "' onclick='storeBack(this);' data-back=" + i + ">Kimenet (" + (i - 1 - L) + ")</span><span class='lastprebtn' onclick='tglLast(" + i + ");'>" + (Store["fej" + i] || "&#x2205;") + "</span><br/><div class='lastviewer shown " + dumb + "' data-view='" + i + "'>" + (stxt || "()") + "</div>";
+            txt += "<span class='storeback" + dumb + "' onclick='storeBack(this);' data-back=" + i + ">Kimenet (" + (i - 1 - L) + ")</span><span class='lastprebtn' onclick='tglLast(" + i + ");'>" + (Store["fej" + i] || "&#x2205;") + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/></span><br/><div class='lastviewer shown " + dumb + "' data-view='" + i + "'>" + (stxt || "()") + "</div>";
         };
-        txt += "összege: <span class='lastprebtn' style='background-color: #ffcbcb;' onclick='tglLastPrev();'>&sum;</span> <div id='lastprev' class='shown'>"
+        txt += "összege: <span class='lastprebtn' style='background-color: #ffcbcb;' onclick='tglLastPrev();'>&sum;<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button></span><div id='lastprev' class='shown'>"
         var w = []
         for (var j = 1; j <= L; j++)
             w.push(Store["v" + j])
@@ -282,6 +343,10 @@ function tglStore(e) {
     txt += "<div>";
     sto.css("display", "block");
     sto.html(txt);
+    $('button.store2w1,button.store2w2').on('click', function(e) { e.stopPropagation(); });
+    $('input.tarcheckbox').on('click input', function(e) { e.stopPropagation(); });
+    if (lasttarcel > 0)
+        $('.lastprebtn:nth(' + (lasttarcel - 1) + ')').after('<span id="tarnyil">◀</span>');
 };
 
 function closeStore() {
@@ -701,7 +766,6 @@ function resetLap() {
     $("#w1coeff").trigger('change');
 };
 
-
 function setAll() {
     document.getElementById("w1conj").checked = true;
     document.getElementById("w1inv").checked = true;
@@ -824,7 +888,7 @@ function storeBack(elem) {
         Store["state" + indx] = makeParamObj();
 
         $('.lastviewer[data-view=' + indx + ']').html(Store["txt" + indx]);
-        $('.lastprebtn:nth(' + (indx - 1) + ')').html(Store["fej" + indx] || "&#x2205;");
+        $('.lastprebtn:nth(' + (indx - 1) + ')').html((Store["fej" + indx] + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/>") || "&#x2205;");
         var w = []
         var txt = "";
         for (var j = 1; j <= Store.n; j++)
@@ -836,6 +900,8 @@ function storeBack(elem) {
             txt += formazxyV(w, true, true);
         $('#lastprev').html(txt);
 
+        $('button.store2w1,button.store2w2').on('click', function(e) { e.stopPropagation(); });
+        $('input.tarcheckbox').on('click input', function(e) { e.stopPropagation(); });
         const kij = $('.lastviewer[data-view=' + indx + ']');
         kij.addClass('villbgdark');
         setTimeout(() => { kij.removeClass('villbgdark'); }, 500);
@@ -1160,7 +1226,9 @@ function w1w2forma(allas) {
 };
 
 function w2xysor(str) {
-    if (/\d/.test(str))
+    if (/tar(\d+||sum)/.test("tarsum"))
+        return str;
+    else if (/\d/.test(str))
         str = str.replace(/(\d)/g, "^$1").match(/(x(\^\d)?)|(y(\^\d)?)|\+(\d)?|\-(\d)?|^[\+\-]?(\d)?/g).map(y => pow2xysor(y)).join('');
     return str
 };
@@ -1432,80 +1500,92 @@ function shufflexy(str1, str2) {
 };
 
 function shuffleW() {
-    const w1 = in1_ci(w2xysor(document.getElementById("w1").value)).split("");
-    const w2 = in2_ci(w2xysor(document.getElementById("w2").value)).split("");
-    var sh = shuffleProduct(w1, w2);
-    var txt = "";
+    const v1 = document.getElementById("w1").value;
+    const v2 = document.getElementById("w2").value;
+    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+        genTar(polyShuffle);
+    } else {
+        const w1 = in1_ci(w2xysor(v1)).split("");
+        const w2 = in2_ci(w2xysor(v2)).split("");
+        var sh = shuffleProduct(w1, w2);
+        var txt = "";
 
-    txt = formazShuffle(sh, true, false)[0];
+        txt = formazShuffle(sh, true, false)[0];
 
-    sh = formazShuffle(sh, true, false)[1];
-    if (doutfok > 0 && diffact == "dcn") {
-        document.getElementById("shouth").innerHTML = "quasiDeriv(⧢): Még nem implementált!";
-        return;
-    } else
-        sh = derivOutHn(sh, doutfok);
-    const coeff = w1coeff.mul(w2coeff);
-    sh = sh.map(y => [Fraction(y[0]).mul(coeff), xy2XY(y[1])]);
-    if (document.getElementById("xymonom").checked)
-        txt = formazxyMonom(sh);
-    else
-        txt = formazxyV(sh, true, true);
-
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
-
-    txt = txt.replaceAll("clearOv();setOvelem(this);", "");
-    inStore(sh, txt);
-};
-
-function derivGen(muv) {
-    const w1 = in1_ci(w2xysor(document.getElementById("w1").value));
-    const w2 = in2_ci(w2xysor(document.getElementById("w2").value));
-    const Y = xy2XY('y');
-    const n1 = dw1fok;
-    const n2 = dw2fok;
-    var cw1 = w1coeff;
-    var cw2 = w2coeff;
-    var cw12 = woutcoeff;
-
-    var coeff = cw1.mul(cw2).mul(cw12);
-    if (diffact == "dcn") {
-        const c = Fraction(diffc);
-        const n = difffok * 1;
-        var sh = muv(quasiDerivk_ci(c, n, n1, w1, dw1conj, dw1inv), quasiDerivk_ci(c, n, n2, w2, dw2conj, dw2inv));
-    } else
-        var sh = muv(derivHn(w1, n1, dw1conj, dw1inv), derivHn(w2, n2, dw2conj, dw2inv));
-    var fakt = 1;
-    if (dw1fakt)
-        fakt *= factorial(n1);
-    if (dw1fakte)
-        fakt *= Math.pow(-1, n1) * factorial(n1);
-    if (dw2fakt)
-        fakt *= factorial(n2);
-    if (dw2fakte)
-        fakt *= Math.pow(-1, n2) * factorial(n2);
-
-    if (coeff != 1 || fakt != 1)
-        sh = sh.map(y => [Fraction(y[0]).mul(coeff).div(Fraction(fakt)), y[1]]);
-
-    sh = vLout_ci(sh);
-    if (doutfok > 0) {
-        if (diffact == "dcn") {
-            document.getElementById("shouth").innerHTML = "quasiDeriv(gen): Még nem implementált!)";
+        sh = formazShuffle(sh, true, false)[1];
+        if (doutfok > 0 && diffact == "dcn") {
+            document.getElementById("shouth").innerHTML = "quasiDeriv(⧢): Még nem implementált!";
             return;
         } else
             sh = derivOutHn(sh, doutfok);
-    };
-    if (document.getElementById("xymonom").checked)
-        var txt = formazxyMonom(sh);
-    else {
-        var txt = formazxyV(sh, true, true)
+        const coeff = w1coeff.mul(w2coeff);
+        sh = sh.map(y => [Fraction(y[0]).mul(coeff), xy2XY(y[1])]);
+        if (document.getElementById("xymonom").checked)
+            txt = formazxyMonom(sh);
+        else
+            txt = formazxyV(sh, true, true);
+
+        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+
+        txt = txt.replaceAll("clearOv();setOvelem(this);", "");
+        inStore(sh, txt);
     }
+};
 
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+function derivGen(muv) {
+    const v1 = document.getElementById("w1").value;
+    const v2 = document.getElementById("w2").value;
+    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+        derivTar(muv);
+    } else {
+        const w1 = in1_ci(w2xysor(v1));
+        const w2 = in2_ci(w2xysor(v2));
+        const Y = xy2XY('y');
+        const n1 = dw1fok;
+        const n2 = dw2fok;
+        var cw1 = w1coeff;
+        var cw2 = w2coeff;
+        var cw12 = woutcoeff;
 
-    txt = txt.replaceAll("clearOv();setOvelem(this);", "");
-    inStore(sh, txt);
+        var coeff = cw1.mul(cw2).mul(cw12);
+        if (diffact == "dcn") {
+            const c = Fraction(diffc);
+            const n = difffok * 1;
+            var sh = muv(quasiDerivk_ci(c, n, n1, w1, dw1conj, dw1inv), quasiDerivk_ci(c, n, n2, w2, dw2conj, dw2inv));
+        } else
+            var sh = muv(derivHn(w1, n1, dw1conj, dw1inv), derivHn(w2, n2, dw2conj, dw2inv));
+        var fakt = 1;
+        if (dw1fakt)
+            fakt *= factorial(n1);
+        if (dw1fakte)
+            fakt *= Math.pow(-1, n1) * factorial(n1);
+        if (dw2fakt)
+            fakt *= factorial(n2);
+        if (dw2fakte)
+            fakt *= Math.pow(-1, n2) * factorial(n2);
+
+        if (coeff != 1 || fakt != 1)
+            sh = sh.map(y => [Fraction(y[0]).mul(coeff).div(Fraction(fakt)), y[1]]);
+
+        sh = vLout_ci(sh);
+        if (doutfok > 0) {
+            if (diffact == "dcn") {
+                document.getElementById("shouth").innerHTML = "quasiDeriv(gen): Még nem implementált!)";
+                return;
+            } else
+                sh = derivOutHn(sh, doutfok);
+        };
+        if (document.getElementById("xymonom").checked)
+            var txt = formazxyMonom(sh);
+        else {
+            var txt = formazxyV(sh, true, true)
+        }
+
+        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+
+        txt = txt.replaceAll("clearOv();setOvelem(this);", "");
+        inStore(sh, txt);
+    }
 };
 
 // Az ANS gomb implementációja
@@ -1573,11 +1653,16 @@ function kiszedWOut() {
 
 function storeSum2w() {
     var vL = [];
-    $("#lastprev .hreg").each(function() {
-        var xy = this.getAttribute('data-reg');
-        var c = this.getAttribute('data-c') * 1;
-        vL.push([c, xy])
-    });
+    /*  $("#lastprev .hreg").each(function() {
+         var xy = this.getAttribute('data-reg');
+         var c = this.getAttribute('data-c') * 1;
+         vL.push([c, xy])
+     }); */
+
+    for (var j = 1; j <= Store.L; j++)
+        vL.push(Store["v" + j])
+    vL = strList_Ov(_.flatten(vL));
+
     return vL;
 };
 
@@ -1660,6 +1745,138 @@ function derivGenOutW(muv) {
 };
 
 
+/// Tárazás
+
+function tar2w(elem, num) {
+    var indx = $(elem).parent().prev().attr('data-back');
+    if (indx)
+        document.getElementById("w" + num).value = "tar" + indx;
+    else
+        document.getElementById("w" + num).value = "tarsum";
+    changeParam();
+};
+
+function kiszedTar() {
+    const e1 = document.getElementById("w1");
+    const e2 = document.getElementById("w2");
+    const w1v = e1.value;
+    const w2v = e2.value;
+    var out1 = [
+        [1, ""]
+    ];
+    var out2 = undefined;
+
+    if (w1v == "" || w1v == "1" || w1v == "t" || w1v == "ta") {
+        console.log("kezdődik")
+        out1 = [
+            [1, ""]
+        ];
+        e1.style.color = "red";
+    } else if (w1v == "tarsum") {
+        out1 = storeSum2w().map(y => [y[0], in1_ci(y[1])]);
+    } else if (w1v.startsWith("tar")) {
+        var indx1 = "v" + w1v.slice(3);
+        if (Store[indx1] && Store[indx1].length > 0) {
+            var out1 = Store[indx1];
+            out1 = out1.map(y => [y[0], in1_ci(y[1])]);
+        } else
+            e1.style.color = "red";
+    } else {
+        out1 = [
+            [1, in1_ci(w2xysor(w1v)).toLowerCase()]
+        ];
+    }
+
+    if (w2v == "" || w2v == "1" || w2v == "t" || w2v == "ta") {
+        out2 = [
+            [1, ""]
+        ];
+        e2.style.color = "red";
+    } else if (w2v == "tarsum") {
+        out2 = storeSum2w().map(y => [y[0], in2_ci(y[1])]);
+    } else if (w2v.startsWith("tar")) {
+        var indx2 = "v" + w2v.slice(3);
+        if (Store[indx2] && Store[indx2].length > 0) {
+            out2 = Store[indx2];
+            out2 = out2.map(y => [y[0], in2_ci(y[1])]);
+        } else
+            e2.style.color = "red";
+    } else {
+        out2 = [
+            [1, in2_ci(w2xysor(w2v)).toLowerCase()]
+        ];
+    }
+    return [out1, out2];
+};
+
+function genTar(muv) {
+    const wout = kiszedTar();
+    const s1 = wout[0];
+    const s2 = wout[1];
+    const st = muv(s1, s2);
+    const n = doutfok;
+    var fakt = 1;
+    if (doutfakt)
+        fakt *= factorial(n);
+    if (doutfakte)
+        fakt *= Math.pow(-1, n) * factorial(n);
+    //var dst = xyList_Ov(_.flatten(st.map(y => derivHn(y[1], doutfok, doutconj, doutinv).map(z => [z[0] * y[0], z[1]]))));
+    var dst = polyDerivHn(st, doutfok, doutconj, doutinv);
+    const coeff = woutcoeff.mul(w1coeff).mul(w2coeff).div(Fraction(fakt));
+    dst = dst.map(y => [Fraction(y[0]).mul(coeff), xy2XY(y[1])]);
+    if (document.getElementById("xymonom").checked)
+        var txt = formazxyMonom(dst);
+    else
+        var txt = formazxyV(dst, true, true);
+    if (txt.startsWith(" + "))
+        txt = txt.slice(3);
+
+    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+
+    txt = txt.replaceAll("clearOv();setOvelem(this);", "");
+    inStore(dst, txt);
+};
+
+function derivTar(muv) {
+    const wout = kiszedTar();
+    const w1 = wout[0];
+    const w2 = wout[1];
+    const Y = xy2XY('y');
+    const n1 = dw1fok;
+    const n2 = dw2fok;
+    var cw1 = w1coeff;
+    var cw2 = w2coeff;
+    var cw12 = woutcoeff;
+
+    var coeff = cw1.mul(cw2).mul(cw12);
+    var sh = muv(polyDerivHn(w1, n1, dw1conj, dw1inv), polyDerivHn(w2, n2, dw2conj, dw2inv));
+    var fakt = 1;
+    if (dw1fakt)
+        fakt *= factorial(n1);
+    if (dw1fakte)
+        fakt *= Math.pow(-1, n1) * factorial(n1);
+    if (dw2fakt)
+        fakt *= factorial(n2);
+    if (dw2fakte)
+        fakt *= Math.pow(-1, n2) * factorial(n2);
+
+    if (coeff != 1 || fakt != 1)
+        sh = sh.map(y => [Fraction(y[0]).mul(coeff).div(Fraction(fakt)), y[1]]);
+
+    sh = vLout_ci(sh);
+    if (doutfok > 0) {
+        sh = derivOutHn(sh, doutfok);
+    };
+    if (document.getElementById("xymonom").checked)
+        var txt = formazxyMonom(sh);
+    else {
+        var txt = formazxyV(sh, true, true)
+    }
+    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+
+    txt = txt.replaceAll("clearOv();setOvelem(this);", "");
+    inStore(sh, txt);
+};
 /** 
  * EZT MÉG ÁT KELL ÍRNI
  * 
@@ -1764,34 +1981,40 @@ function xystuffle(s1, s2) {
 };
 
 function concW() {
-    const s1 = in1_ci(w2xysor(document.getElementById("w1").value)).toLowerCase();
-    const s2 = in2_ci(w2xysor(document.getElementById("w2").value)).toLowerCase();
-    const st = out_ci(s1 + s2);
-    const n = doutfok;
-    var fakt = 1;
-    if (doutfakt)
-        fakt *= factorial(n);
-    if (doutfakte)
-        fakt *= Math.pow(-1, n) * factorial(n);
-    if (doutfok > 0 && diffact == "dcn") {
-        document.getElementById("shouth").innerHTML = "quasiDeriv(&bullet;): Még nem implementált!";
-        return;
-    } else
-        var dst = derivHn(st, doutfok, doutconj, doutinv);
+    const v1 = document.getElementById("w1").value;
+    const v2 = document.getElementById("w2").value;
+    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+        genTar(polyConc);
+    } else {
+        const s1 = in1_ci(w2xysor(v1)).toLowerCase();
+        const s2 = in2_ci(w2xysor(v2)).toLowerCase();
+        const st = out_ci(s1 + s2);
+        const n = doutfok;
+        var fakt = 1;
+        if (doutfakt)
+            fakt *= factorial(n);
+        if (doutfakte)
+            fakt *= Math.pow(-1, n) * factorial(n);
+        if (doutfok > 0 && diffact == "dcn") {
+            document.getElementById("shouth").innerHTML = "quasiDeriv(&bullet;): Még nem implementált!";
+            return;
+        } else
+            var dst = derivHn(st, doutfok, doutconj, doutinv);
 
-    const coeff = woutcoeff.mul(w1coeff).mul(w2coeff).div(Fraction(fakt))
-    dst = dst.map(y => [Fraction(y[0]).mul(coeff), xy2XY(y[1])]);
-    if (document.getElementById("xymonom").checked)
-        var txt = formazxyMonom(dst);
-    else
-        var txt = formazxyV(dst, true, true);
-    if (txt.startsWith(" + "))
-        txt = txt.slice(3);
+        const coeff = woutcoeff.mul(w1coeff).mul(w2coeff).div(Fraction(fakt))
+        dst = dst.map(y => [Fraction(y[0]).mul(coeff), xy2XY(y[1])]);
+        if (document.getElementById("xymonom").checked)
+            var txt = formazxyMonom(dst);
+        else
+            var txt = formazxyV(dst, true, true);
+        if (txt.startsWith(" + "))
+            txt = txt.slice(3);
 
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
 
-    txt = txt.replaceAll("clearOv();setOvelem(this);", "");
-    inStore(dst, txt);
+        txt = txt.replaceAll("clearOv();setOvelem(this);", "");
+        inStore(dst, txt);
+    }
 };
 
 function polyConc(m1, m2) {
@@ -1920,30 +2143,36 @@ function xystuffleW(s1, s2, jelent) {
 };
 
 function stuffleW() {
-    const s1 = in1_ci(w2xysor(document.getElementById("w1").value)).toLowerCase();
-    const s2 = in2_ci(w2xysor(document.getElementById("w2").value)).toLowerCase();
-    var txt = "";
-    const st = xystuffleW(s1, s2, true);
-    var txt1 = "";
-    if (doutfok > 0 && diffact == "dcn") {
-        document.getElementById("shouth").innerHTML = "quasiDeriv(&lowast;): Még nem implementált!";
-        return;
-    } else
-        var dst = derivOutHn(st[0], doutfok);
-    const coeff = w1coeff.mul(w2coeff);
-    dst = vLout_ci(dst).map(y => [Fraction(y[0]).mul(coeff), xy2XY(y[1])]);
-    txt1 = formazxyV(dst, true, true);
-    if (txt1.startsWith(" + "))
-        txt1 = txt1.slice(3);
-    txt1 = xy2XY(txt1)
-    var jelentes = "";
-    if (doutfok < 1)
-        jelentes = "<hr/><span style='font-size:70%;color:#3e3e3e;'>" + st[1] + "</span>";
-    txt = txt1 + jelentes;
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+    const v1 = document.getElementById("w1").value;
+    const v2 = document.getElementById("w2").value;
+    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+        genTar(polyStuffle);
+    } else {
+        const s1 = in1_ci(w2xysor(v1)).toLowerCase();
+        const s2 = in2_ci(w2xysor(v2)).toLowerCase();
+        var txt = "";
+        const st = xystuffleW(s1, s2, true);
+        var txt1 = "";
+        if (doutfok > 0 && diffact == "dcn") {
+            document.getElementById("shouth").innerHTML = "quasiDeriv(&lowast;): Még nem implementált!";
+            return;
+        } else
+            var dst = derivOutHn(st[0], doutfok);
+        const coeff = w1coeff.mul(w2coeff);
+        dst = vLout_ci(dst).map(y => [Fraction(y[0]).mul(coeff), xy2XY(y[1])]);
+        txt1 = formazxyV(dst, true, true);
+        if (txt1.startsWith(" + "))
+            txt1 = txt1.slice(3);
+        txt1 = xy2XY(txt1)
+        var jelentes = "";
+        if (doutfok < 1)
+            jelentes = "<hr/><span style='font-size:70%;color:#3e3e3e;'>" + st[1] + "</span>";
+        txt = txt1 + jelentes;
+        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
 
-    txt = txt.replaceAll("clearOv();setOvelem(this);", "");
-    inStore(dst, txt1);
+        txt = txt.replaceAll("clearOv();setOvelem(this);", "");
+        inStore(dst, txt1);
+    }
 };
 
 function stValasz1(det) {
@@ -2264,6 +2493,8 @@ function formazinvreghar10(id) {
 
 function shtuffleW() {
     //closeStore();
+    document.getElementById("w1").style.color = "black";
+    document.getElementById("w2").style.color = "black";
     $('#xXsetting').removeClass('dumb');
     const elem = document.getElementById("shouth");
     const actel = $('#k1 .keplet.active .kepletvalaszto.selected');
@@ -2311,9 +2542,9 @@ function shtuffleW() {
                 else
                     genOutW(polyShuffle);
             } else if (allas == 1) {
-                if (!ansmode)
+                if (!ansmode) {
                     concW();
-                else
+                } else
                     genOutW(polyConc);
             }
         }
@@ -3858,10 +4089,14 @@ function shouth2reg() {
             vL.push([c, xy, "y"])
         }
     });
-    console.log(vL);
-    var txt = formazxyMonom(vL);
+
+    var txt = "<div id='wform'></div>";
+    txt += formazxyMonom(vL);
     elem.innerHTML = txt + shouth2zetabtn;
-    txt = "<div class='reglabel'>( )<sup>reg</sup>&rightarrow; </div>" + txt;
+    document.getElementById("wform").outerHTML = wfejlec;
+    document.getElementById("w1w2tok").innerHTML = "[" + document.getElementById("w1w2tok").innerHTML + "]<sup>reg</sup>";
+    txt = txt.replace("<div id='wform'></div>", "")
+    storefej = "[" + storefej + "]<sup>reg</sup>";
     inStore(vL, txt);
 };
 
@@ -3902,7 +4137,7 @@ function formazVec3List(vL) {
 
 function shouth2vec() {
     var elem = document.getElementById("shouth");
-    elem.innerHTML = formazVec3List(shouth2vec3());
+    elem.innerHTML = formazVec3List(shouth2vec4());
 };
 
 function copy2Clipboard() {
@@ -4685,6 +4920,30 @@ function Num2xy(d, N) {
     return xy;
 };
 
+function toGrayCode(n) {
+    return n ^ (n >>> 1);
+};
+
+function invGrayCode(n) {
+    let res = 0;
+    while (n > 0) {
+        res ^= n;
+        n >>>= 1;
+    }
+    return res;
+};
+
+function fromGrayCode(gn) {
+    var g = gn.toString(2).split("");
+    var b = [];
+    b[0] = g[0];
+    for (var i = 1; i < g.length; i++) {
+        b[i] = g[i] ^ b[i - 1];
+    }
+
+    return parseInt(b.join(""), 2);
+};
+
 function setDerIK(n) {
     m = Math.pow(2, n - 1);
     var out = [];
@@ -5118,7 +5377,7 @@ function makeBaseH() {
     const regsor = document.getElementById("setregsor").checked;
     const t = 0;
     const N = document.getElementById("rankN").value * 1;
-    if (N > 11) {
+    if (N > 13) {
         document.getElementById("rankout").innerHTML = "N > 11 értékkel csak <code>'Számítás mátrix rajzolása nélkül'</code> beállítással futtatható.";
         return;
     };
@@ -7344,6 +7603,50 @@ function mahonian(n, m) {
     return dp[m];
 };
 
+function omegaN(n, k) {
+    var out = "hiba";
+    if (n == Infinity) out = -pent(k - 1);
+    if (n < 0 || k < 0) out = 0;
+    if (n === 0) {
+        if (k === 0)
+            out = 1;
+        else
+            out = 0;
+    } else {
+        if (k === 0)
+            out = 1;
+        else
+            out = omegaN(n - 1, k) - omegaN(n - 1, k - n);
+    }
+    return out;
+};
+
+function omegaMatrix(maxN, maxK) {
+    // 1. Létrehozunk egy kétdimenziós tömböt (maxN+1 x maxK+1) méretben, nullákkal feltöltve
+    const dp = Array.from({ length: maxN + 1 }, () => new Array(maxK + 1).fill(0));
+
+    // 2. Bázisfeltétel beállítása: a(0, 0) = 1
+    if (maxN >= 0 && maxK >= 0) {
+        dp[0][0] = 1;
+    }
+
+    // 3. A táblázat szisztematikus feltöltése sorról sorra
+    for (let n = 1; n <= maxN; n++) {
+        for (let k = 0; k <= maxK; k++) {
+            // Első tag: a(n-1, k)
+            let term1 = dp[n - 1][k];
+
+            // Második tag: -a(n-1, k-n), de csak ha a (k-n) index nem negatív
+            let term2 = (k - n >= 0) ? dp[n - 1][k - n] : 0;
+
+            // Az aktuális elem kiszámítása a rekurziós képlet alapján
+            dp[n][k] = term1 - term2;
+        }
+    }
+
+    return dp;
+}
+
 function mahna(n) {
     return mahonian(n, ppaval)
 };
@@ -7526,6 +7829,8 @@ $(document).ready(function() {
             };
             fr.readAsText(this.files[0]);
         });
+    $('button.store2w1,button.store2w2').on('click', function(e) { e.stopPropagation(); });
+    $('input.tarcheckbox').on('click input', function(e) { e.stopPropagation(); });
 });
 
 function copy2OEIS() {
