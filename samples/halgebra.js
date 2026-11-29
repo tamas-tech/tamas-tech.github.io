@@ -201,7 +201,6 @@ var tarcel = 0;
 var lasttarcel = 0;
 
 function settarcel(e) {
-    console.log(e.checked)
     $('input.tarcheckbox.act').attr('checked', false);
     $('input.tarcheckbox.act').removeClass('act');
     if (e.checked) {
@@ -1226,7 +1225,7 @@ function w1w2forma(allas) {
 };
 
 function w2xysor(str) {
-    if (/tar(\d+||sum)/.test("tarsum"))
+    if (/tar(\d+|sum)/.test(str))
         return str;
     else if (/\d/.test(str))
         str = str.replace(/(\d)/g, "^$1").match(/(x(\^\d)?)|(y(\^\d)?)|\+(\d)?|\-(\d)?|^[\+\-]?(\d)?/g).map(y => pow2xysor(y)).join('');
@@ -1502,7 +1501,7 @@ function shufflexy(str1, str2) {
 function shuffleW() {
     const v1 = document.getElementById("w1").value;
     const v2 = document.getElementById("w2").value;
-    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+    if ((v1.length > 1 && "tar".startsWith(v1)) || (v2.length > 1 && "tar".startsWith(v2)) || v1.startsWith("tar") || v2.startsWith("tar")) {
         genTar(polyShuffle);
     } else {
         const w1 = in1_ci(w2xysor(v1)).split("");
@@ -1535,7 +1534,7 @@ function shuffleW() {
 function derivGen(muv) {
     const v1 = document.getElementById("w1").value;
     const v2 = document.getElementById("w2").value;
-    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+    if ((v1.length > 1 && "tar".startsWith(v1)) || (v2.length > 1 && "tar".startsWith(v2)) || v1.startsWith("tar") || v2.startsWith("tar")) {
         derivTar(muv);
     } else {
         const w1 = in1_ci(w2xysor(v1));
@@ -1767,7 +1766,6 @@ function kiszedTar() {
     var out2 = undefined;
 
     if (w1v == "" || w1v == "1" || w1v == "t" || w1v == "ta") {
-        console.log("kezdődik")
         out1 = [
             [1, ""]
         ];
@@ -1983,7 +1981,7 @@ function xystuffle(s1, s2) {
 function concW() {
     const v1 = document.getElementById("w1").value;
     const v2 = document.getElementById("w2").value;
-    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+    if ((v1.length > 1 && "tar".startsWith(v1)) || (v2.length > 1 && "tar".startsWith(v2)) || v1.startsWith("tar") || v2.startsWith("tar")) {
         genTar(polyConc);
     } else {
         const s1 = in1_ci(w2xysor(v1)).toLowerCase();
@@ -2145,7 +2143,7 @@ function xystuffleW(s1, s2, jelent) {
 function stuffleW() {
     const v1 = document.getElementById("w1").value;
     const v2 = document.getElementById("w2").value;
-    if (v1.length > 0 && ("tar".startsWith(v1) || "tar".startsWith(v2) || v1.startsWith("tar") || v2.startsWith("tar"))) {
+    if ((v1.length > 1 && "tar".startsWith(v1)) || (v2.length > 1 && "tar".startsWith(v2)) || v1.startsWith("tar") || v2.startsWith("tar")) {
         genTar(polyStuffle);
     } else {
         const s1 = in1_ci(w2xysor(v1)).toLowerCase();
