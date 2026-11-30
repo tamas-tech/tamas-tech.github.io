@@ -68,7 +68,9 @@ function elemClick(id, time, inline) {
                 elem.classList.add("clicked");
                 elem.scrollIntoView({ behavior: "smooth", block: "center", inline: inline });
                 setTimeout(() => { elem.click(); }, time - 500);
-                setTimeout(() => { elem.classList.remove("clicked") }, time);
+                setTimeout(() => {
+                    elem.classList.remove("clicked");
+                }, time);
             });
             return;
         } else
@@ -78,13 +80,17 @@ function elemClick(id, time, inline) {
         elem.classList.add("clicked");
         elem.scrollIntoView({ behavior: "smooth", block: "center", inline: inline });
         setTimeout(() => { elem.click(); }, time - 500);
-        setTimeout(() => { elem.classList.remove("clicked") }, time);
+        setTimeout(() => {
+            elem.classList.remove("clicked");
+        }, time);
     } else if (id["hl"] != undefined) {
         const elemhl = document.querySelector(id["hl"]);
         elemhl.classList.add("clicked");
         elemhl.scrollIntoView({ behavior: "smooth", block: "center", inline: inline });
         setTimeout(() => { elem.click(); }, time - 500);
-        setTimeout(() => { elemhl.classList.remove("clicked") }, time);
+        setTimeout(() => {
+            elemhl.classList.remove("clicked");
+        }, time);
     }
 };
 
@@ -93,8 +99,15 @@ function elemBeir(id, str) {
     $("#w1coeff").trigger('change');
 };
 
+function selectbeallit(id, opt) {
+    $('#' + id).prop('selectedIndex', opt).trigger('change');
+};
+
 function initLepes() {
     setTimeout(() => { str2float(strinit); }, 200);
+    setTimeout(() => {
+        document.getElementById('buttonb').scrollIntoView({ behavior: "smooth", block: "end", inline: "start" })
+    }, 220);
 };
 
 function sugotLeptet() {
@@ -117,5 +130,4 @@ function sugotLeptet() {
         };
     } else
         sugoStop();
-
 };
