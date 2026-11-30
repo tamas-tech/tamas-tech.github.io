@@ -724,9 +724,10 @@ function resetLap() {
     if (regw == "w2")
         document.getElementById("calcw1").click();
 
-    const tblf = $('table#regtbl.table-hideable tbody tr td.hide-column0')
-    if (tblf.hasClass("hide-col0"))
-        tblf.trigger("click")
+    const tblf = $('table#regtbl.table-hideable tbody tr td.hide-column0')[0]
+    const zarva = $(tblf).hasClass("hide-col0")
+    if (zarva)
+        $(tblf).trigger("click");
 
     store_sign = 1;
     const signbtn = document.getElementById("setsign");
