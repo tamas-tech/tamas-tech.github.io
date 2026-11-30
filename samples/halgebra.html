@@ -289,14 +289,13 @@
                 <ul style="padding-left:15px;">
                     <li style="margin-bottom: 10px;">
                         <a class="sugolink" onclick="sbTgl('helpanims');setTimeout(() =>{fnploadjs('../sugo/x_nw.js')},500)"><b>1. </b>x_nw</a> (21 lépés)
-                        <div style='border:1px solid;margin:5px 0;padding:3px;width:fit-content;'>x<sup>n</sup>w =
-                            <span class="block" style="transform: scale(1.5);">∑</span>
-                            <sub style="vertical-align:-1.6em;margin-left:-2em;">0&leq;k&leq;n</sub> (-1)<sup>k</sup>&nbsp;<span style='display:inline-block;vertical-align: middle;text-align:center;font-size:90%;margin-right: -0.2em;line-height:normal;'><table class='tort' style='border-collapse: collapse;margin: 0 3px;'><tr><td style='border-bottom:1px solid;'>&part;_(w)</td></tr><tr><td>n!</td></tr></table></span>
+                        <div style='border:1px solid;margin:5px 0;padding:3px;width:fit-content;font-family: Katex_Math;'>x<sup>n</sup>w =
+                            <span class="block" style="transform: scale(1.7);">∑</span><sub style="vertical-align:-1.6em;margin-left:-2em;">0&leq;k&leq;n</sub> (-1)<sup>k</sup><span style='display:inline-block;vertical-align: middle;text-align:center;font-size:90%;margin-right: -0.2em;line-height:normal;'><table class='tort' style='border-collapse: collapse;margin: 0 3px;'><tr><td style='border-bottom:1px solid;'>&part;_(w)</td></tr><tr><td>k!</td></tr></table></span>
                             <span style="margin:0 3px;font-size:130%;">&#x29E2;</span> x<sup>n - k</sup>&nbsp;&nbsp;&nbsp;(w&in;&nbsp;&#x1d525;)</div>
                         n = 3; w = yxyy paraméterekkel<br/> <i>Ajánlott beállítások</i>: Mobilon a kijelző szélességét szabályozó zöld csuszkát <br/> ajánlott legalább a felére állítani. <button style="color:inherit;background-color: #d9d3d3;border: 1px solid #b5b5b5;"
                             onclick="$('input.kijelzoset').val(4).trigger('input');">Beállítom</button>
                     </li>
-                    <li><b>2. Alapformula (mind a 8 változat) állítható bemenetekkel</b><br/> A táblázat egy elemére kattintva válassza ki a kívánt formulát, majd állítsa be <i>n</i> és <i>w</i> értékét.
+                    <li style="margin-bottom: 20px;"><b>2. Alapformula (mind a 8 változat) állítható bemenetekkel</b><br/> A táblázat egy elemére kattintva válassza ki a kívánt formulát, majd állítsa be <i>n</i> és <i>w</i> értékét.
                         <table id="animtbl">
                             <tr>
                                 <td class="selected" style="border-bottom:1px solid #bbb;border-right:1px solid #555;" onclick="setAnimKeplet(this)">
@@ -364,6 +363,22 @@
                             <input type="checkbox" name="setauto" id="setauto" style="height: 20px; width: 20px; vertical-align:middle; margin-right: 10px; filter: none;">
                         </div>
                     </li>
+                    <li style="margin-bottom: 10px;">
+                        <a class="sugolink" onclick="sbTgl('helpanims');setTimeout(() =>{fnploadjs('../sugo/regshuff_1.js')},500)"><b>3. </b>regshuff_1</a> (45 lépés)
+                        <div style='border:1px solid;margin:5px 0;padding:3px 10px;width:fit-content;font-family: Katex_Math;'>reg<sub><span style="font-size:larger;">⧢</span></sub>(&part;<sup style="vertical-align: 8px;">m</sup><sub style="  margin-left: -7px;">n</sub>(x<sup>b</sup>)) = <span class="block" style="transform: scale(1.7);">∑</span><sub style="vertical-align:-1.6em;margin-left:-2em;">0&leq;j&leq;b-1</sub>
+                            <span style='display:inline-block;vertical-align: middle;text-align:center;font-size:90%;margin-right: -0.2em;line-height:normal;'>
+                                <table class='tort' style='border-collapse: collapse;margin: 0 3px;'>
+                                    <tr>
+                                        <td style='border-bottom:1px solid;'>(-1)<sup>j</sup></td>
+                                    </tr>
+                                    <tr>
+                                        <td>j!</td>
+                                    </tr>
+                                </table>
+                                </span>&part;<sup>k</sup>([&part;<sup style="vertical-align: 8px;">m</sup><sub style="  margin-left: -7px;">n</sub>(x<sup>b-j</sup>)]<sup>reg</sup>)</div>
+                        n = 1; m = 3; b = 4 paraméterekkel<br/> <i>Ajánlott beállítások</i>: Mobilon a kijelző szélességét szabályozó zöld csuszkát <br/> ajánlott legalább a felére állítani. <button style="color:inherit;background-color: #d9d3d3;border: 1px solid #b5b5b5;"
+                            onclick="$('input.kijelzoset').val(4).trigger('input');">Beállítom</button>
+                    </li>
                 </ul>
 
             </div>
@@ -382,7 +397,7 @@
                     <div style="padding: 5px 0;">
                         <label for="derxy">A derivált megadása:</label>
                     </div>
-                     <div style="padding: 5px 0;">
+                    <div style="padding: 5px 0;">
                         <label for="setdX">x&rightarrow;</label>
                         <input type="text" name="setdX" value="xx" onchange="setxyDer(this,'x');shtuffleWans();" onfocus="resetSelectDiff();" id="setdX" style="height:20px;width:140px;vertical-align:middle;text-align:center;margin-right:15px;font-size: 100%;padding-bottom: 5px;">
                         <label for="selectdiff">&part;,d,...</label>
@@ -450,12 +465,13 @@
                 <span class="derivtok">
                     <button id="setsign"  class="sbtglbtn" style="vertical-align: middle;margin-left:10px;padding:3px;font-size:20px;background-color:#e6e6e6;" onclick="storeSign(this);shtuffleWans();">+</button>
                     <button id="storeinbtn" style="vertical-align: middle;margin-left:10px;font-weight: 800;" class="sbtglbtn" onclick="shiftStore();">&#x2356;</button><span id="tarcelkij">0</span>
-                    <button id="storebackbtn" style="vertical-align: middle;margin-left:10px;font-weight: 800;" class="sbtglbtn dumb" onclick="undoStore();">&#x234F;</button>
-                    <button id="storetglbtn" style="vertical-align:middle;margin-left:10px;padding:0 2px;font-size:20px;" class="sbtglbtn" onclick=" tglStore(this);">&#128448;</button>
-                    <label for="nstore"><b style="padding: 2px 8px;vertical-align: middle;">&sum;</b></label>
-                    <input type="number" onchange="trimStore();" id="nstore" value="2" min="2" step="1" name="nstore" style="width:45px;vertical-align:middle;">
-                    <span id="lstore"></span>
+                <button id="storebackbtn" style="vertical-align: middle;margin-left:10px;font-weight: 800;" class="sbtglbtn dumb" onclick="undoStore();">&#x234F;</button>
+                <button id="storetglbtn" style="vertical-align:middle;margin-left:10px;padding:0 2px;font-size:20px;" class="sbtglbtn" onclick=" tglStore(this);">&#128448;</button>
+                <label for="nstore"><b style="padding: 2px 8px;vertical-align: middle;">&sum;</b></label>
+                <input type="number" onchange="trimStore();" id="nstore" value="2" min="2" step="1" name="nstore" style="width:45px;vertical-align:middle;">
+                <span id="lstore"></span>
                 <button id="resetstore" class="sbtglbtn" onclick="resetStore()">Reset</button>
+                <!--   <span id="magasito" style="display: inline-block;height: 2.5em;vertical-align: bottom;visibility: hidden;">&nbsp;</span> -->
                 </span>
             </div>
         </div>
@@ -477,8 +493,6 @@
             <div id="ideoutst2"></div>
         </div>
     </div>
-    <span id="buttonb" class=""><span class="blepteto" onclick="sugotLeptet();">▶</span><span class="blepteto" onclick="sugoStop();" style="padding:5px 7px 5px 5px;">⏹</span><span style="display:inline-block;width: 40px;" id="blepeskijelzo"></span>
-    <span id="blepesall">/ </span>
     </span>
     <div id="helpcontainer" style="max-width:100vw;position:relative;top:-10px;">
         <div class="stickblock">
@@ -1576,7 +1590,9 @@ $$(-1)^{<<\N>>+1}\sum_{k=0}^{<<\N>>}i(<<\N>>,k)\binom{<<\N>>}{k} = <<\er>>\equiv
             </div>
         </div>
     </div>
-
+    <span id="buttonb" class=""><span class="blepteto" onclick="sugotLeptet();">▶</span><span class="blepteto" onclick="sugoStop();" style="padding:5px 7px 5px 5px;">⏹</span><span style="display:inline-block;width: 40px;" id="blepeskijelzo"></span>
+    <span id="blepesall">/ </span>
+    </span>
     
     <script>
         $(document).ready(() => {
