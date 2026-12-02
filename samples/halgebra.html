@@ -495,6 +495,25 @@
         <div id="shouthcontainer" style="max-width:100vw">
             <p id="figysh" style="display:none;padding:0 10px;background-color:#f7e4da;line-height:1.7;"></p>
             <p id="shouth" style="outline: 2px solid #d0c0c0;outline-offset:-2px;background-color: #f7e4da;margin:0 5px 5px 5px;padding:7px;font-size:130%;;min-height:20px;line-height:1.5"></p>
+            <div style="outline: 2px solid #d0c0c0;outline-offset:-2px;background-color: #f7e4da;margin:-7px 5px 5px 5px;padding:3px 7px 4px 7px;font-size:130%;line-height:1.5;width:max-content;">
+                <table width='100%' id='detTable' style='cursor:pointer;background-color:transparent;width: fit-content;'>
+                    <tr class='parent'>
+                        <td style='padding:0 50px 0 10px;border: 1px solid #999;border-radius: 10px;display: inline-block;' onclick='toggleTableRow_det2()'>...<span id='ddcimke' style='margin-left:20px;'></span></td>
+                    </tr>
+                    <tr class='child' style='display: none;'>
+                        <td>
+                            <div style='border-top: 1px solid #c4c4c4;padding:3px 0 5px 0;width: 100%;'><button id='shouth2zetabtn' onclick='shouth2zeta();'> &rightarrow;&nbsp;&zeta;(...)</button>
+                                <div class='setregtok'><label for='onlyPari'>Pari</label><input type='checkbox' name='onlyPari' id='onlyPari' style='height:20px;width:20px;vertical-align:middle;margin-right:10px;'><label for='tdern' style='vertical-align:middle;margin-right:3px;'>t(sec)</label>
+                                    <input type='number' id='tdern' value='4' min='0' step='0.1' name='tdern' style='width:50px;margin-right:10px;vertical-align: middle;'></div>
+                            </div>
+                            <div class='setregtok' style='border-top: 1px solid #c4c4c4;padding-top: 3px;width: 100%;padding-bottom: 3px;'><button id='shouthregbtn' onclick='shouthReg();'>reg( )</button><label>reg<sup>10</sup><sub><span class='shstlabel'>⧢</span></sub></label><label class='switch' style='bottom:2px;margin:0 6px 0 4px;'><input id='zetaregsht' type='checkbox'><span class='slider round'></span></label>
+                                <label style='margin-right:20px;'>reg<sup>10</sup><sub><span class='shstlabel'>∗</span></sub></label>
+                            </div>
+                            <div style='border-top: 1px solid #c4c4c4;padding-top: 3px;padding-bottom:3px;width: 100%'><button id='shouth2vecbtn' onclick='shouth2vec();'> &rightarrow;&nbsp;(3,2...)</button><button id='kimutatasbtn' onclick='shouthKimutatas();'>&#x25A4;</button><button id='shouthbtnreg' onclick='shouth2reg();' style='padding: 1px 3px 6px 4px;'>( )<sup>reg</sup></button></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
             <p id="shoutstore"></p>
         </div>
         <div id="mycellst1" width="100">
