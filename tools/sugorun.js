@@ -52,7 +52,7 @@ function str2float(str) {
     elem.innerHTML = str;
 };
 
-function elemClick(id, time, inline) {
+function elemClick(id, time, inline, postscroll) {
     const villog = document.getElementsByClassName("clicked").item(0);
     if (villog != undefined)
         villog.classList.remove("clicked");
@@ -92,15 +92,14 @@ function elemClick(id, time, inline) {
             elemhl.classList.remove("clicked");
         }, time);
     }
+    if (postscroll != undefined) {
+        setTimeout(() => { document.querySelector(postscroll).scrollIntoView({ behavior: "smooth", block: "center", inline: inline }); }, time - 100);
+    }
 };
 
 function elemBeir(id, str) {
     $("#" + id).val(str).trigger("change")
     $("#w1coeff").trigger('change');
-};
-
-function selectbeallit(id, opt) {
-    $('#' + id).prop('selectedIndex', opt).trigger('change');
 };
 
 function initLepes() {
@@ -119,12 +118,13 @@ function sugotLeptet() {
         const txt = lepes["txt"];
         const param = lepes["param"];
         var inline = lepes["inline"];
+        const postscroll = lepes["postscroll"];
         if (inline == undefined)
             inline = "center";
         str2float(txt);
         lepessoronkov++;
         if (id != "") {
-            elemClick(id, T, inline);
+            elemClick(id, T, inline, postscroll);
             if (param != undefined)
                 setTimeout(() => { elemBeir(id, param) }, T * 0.75);
         };
