@@ -19,7 +19,7 @@ lepesObj = {
         },
         "txt": "Megnyitjuk a kimenet helyi menüjét..."
     },
-    "11": { "id": "shouthregbtn", "txt": "A kimenet  helyi menüjében kiszámítjuk a balolldali <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>)</span> derivált shuffle regularizáltját  &rightarrow; <span style='font-family: Katex_Math;'>reg<sub><span style='font-size:larger;'>⧢</span></sub>(&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>))</span> &nbsp;..." },
+    "11": { "id": "shouthregbtn", "txt": "A kimenet  helyi menüjében kiszámítjuk a balolldali <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>)</span> derivált shuffle regularizáltját  &rightarrow; <span style='font-family: Katex_Math;'>reg<sub><span style='font-size:larger;'>⧢</span></sub>(&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>))</span> &nbsp;...", "postscroll": "#shouth" },
     "12": { "id": "storeinbtn", "txt": "A kiszámított shuffle regularizáltat bevisszük a tárba..." },
     "13": { "id": "setsign", "txt": "A jobboldali összeget már nem ellentétes előjellel szeretnénk tárolni..." },
     "14": {
@@ -30,7 +30,7 @@ lepesObj = {
         },
         "txt": "Megnyitjuk a kimenet helyi menüjét..."
     },
-    "15": { "id": "shouthbtnreg", "txt": "A jobbolldal j = 0-hoz tartozó <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>)</span> derivált reguláris részét vesszük &rightarrow; <span style='font-family: Katex_Math;'>[&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>)]<sup>reg</sup></span> &nbsp;..." },
+    "15": { "id": "shouthbtnreg", "txt": "A jobbolldal j = 0-hoz tartozó <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>)</span> derivált reguláris részét vesszük &rightarrow; <span style='font-family: Katex_Math;'>[&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>4</sup>)]<sup>reg</sup></span> &nbsp;...", "postscroll": "#shouth" },
     "16": { "id": "storeinbtn", "txt": "A kiszámított reguláris részt bevisszük a tárba...." },
     "17": { "id": "w1", "txt": "A w<sub>1</sub> szót <i>x3</i> értékre állítjuk...", "param": "x3" },
     "18": {
@@ -41,7 +41,7 @@ lepesObj = {
         },
         "txt": "Megnyitjuk a kimenet helyi menüjét..."
     },
-    "19": { "id": "shouthbtnreg", "txt": "A jobbolldal j = 1-hez tartozó <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>3</sup>)</span> derivált reguláris részét vesszük &rightarrow; <span style='font-family: Katex_Math;'>[&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>3</sup>)]<sup>reg</sup></span> &nbsp;..." },
+    "19": { "id": "shouthbtnreg", "txt": "A jobbolldal j = 1-hez tartozó <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>3</sup>)</span> derivált reguláris részét vesszük &rightarrow; <span style='font-family: Katex_Math;'>[&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>3</sup>)]<sup>reg</sup></span> &nbsp;...", "postscroll": "#shouth" },
     "20": { "id": "storeinbtn", "txt": "A kiszámított reguláris részt bevisszük a tárba..." },
     "21": { "id": "w1", "txt": "A w<sub>1</sub> szót <i>x2</i> értékre állítjuk...", "param": "x2" },
     "22": {
@@ -52,7 +52,7 @@ lepesObj = {
         },
         "txt": "Megnyitjuk a kimenet helyi menüjét..."
     },
-    "23": { "id": "shouthbtnreg", "txt": "A jobbolldal j = 2-höz tartozó <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>2</sup>)</span> derivált reguláris részét vesszük &rightarrow; <span style='font-family: Katex_Math;'>[&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>2</sup>)]<sup>reg</sup></span> &nbsp;..." },
+    "23": { "id": "shouthbtnreg", "txt": "A jobbolldal j = 2-höz tartozó <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>2</sup>)</span> derivált reguláris részét vesszük &rightarrow; <span style='font-family: Katex_Math;'>[&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>2</sup>)]<sup>reg</sup></span> &nbsp;...", "postscroll": "#shouth" },
     "24": { "id": "storeinbtn", "txt": "A kiszámított reguláris részt bevisszük a tárba..." },
     "25": { "id": "w1", "txt": "A w<sub>1</sub> szót <i>x</i> értékre állítjuk...", "param": "x" },
     "26": { "id": "storeinbtn", "txt": "A jobbolldal j = 3-hoz tartozó <span style='font-family: Katex_Math;'>&part;<sup style='vertical-align: 8px;'>3</sup><sub style='margin-left: -10px;'>1</sub>(x<sup>1</sup>)</span> derivált reguláris, ezért nem kell a reguláris részét vennünk, rögtön bevihetjük a tárba. A tár ezzel meg is telt. <b style='color:#59ff54;'>VÉGE az I. FÁZISNAK.</b>..." },
