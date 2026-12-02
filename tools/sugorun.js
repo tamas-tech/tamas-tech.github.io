@@ -93,7 +93,7 @@ function elemClick(id, time, inline, postscroll) {
         }, time);
     }
     if (postscroll != undefined) {
-        setTimeout(() => { document.querySelector(postscroll).scrollIntoView({ behavior: "smooth", block: "center", inline: inline }); }, time - 100);
+        setTimeout(() => { document.querySelector(postscroll).scrollIntoView({ behavior: "smooth", block: "center", inline: inline }); }, time + 10);
     }
 };
 
