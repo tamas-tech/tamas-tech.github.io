@@ -32,7 +32,18 @@ var ansmode = false;
 var windx = 1;
 var colorvar = 0;
 
-const shouth2zetabtn = "<table width='100%' id='detTable' style='cursor:pointer;background-color:transparent;width: fit-content;'><tr class='parent'><td style='padding:0 50px 0 10px;border: 1px solid #999;border-radius: 10px;display: inline-block;' onclick='toggleTableRow_det(this)'>...<span id='ddcimke' style='margin-left:20px;'></span></td></tr><tr class='child' style='display: none;'><td><div style='border-top: 1px solid #c4c4c4;padding:3px 0 5px 0;width: 100%;'><button id='shouth2zetabtn'  onclick='shouth2zeta();'> &rightarrow;&nbsp;&zeta;(...)</button><div class='setregtok'><label for='onlyPari'>Pari</label><input type='checkbox' name='onlyPari' id='onlyPari' style='height:20px;width:20px;vertical-align:middle;margin-right:10px;'><label for='tdern' style='vertical-align:middle;margin-right:3px;'>t(sec)</label><input type='number' id='tdern' value='4' min='0' step='0.1' name='tdern' style='width:50px;margin-right:10px;vertical-align: middle;'></div></div><div class='setregtok' style='border-top: 1px solid #c4c4c4;padding-top: 3px;width: 100%;padding-bottom: 3px;'><button id='shouthregbtn' onclick='shouthReg();'>reg( )</button><label>reg<sup>10</sup><sub><span class='shstlabel'>⧢</span></sub></label><label class='switch' style='bottom:2px;margin:0 6px 0 4px;'><input id='zetaregsht' type='checkbox'><span class='slider round'></span></label><label style='margin-right:20px;'>reg<sup>10</sup><sub><span class='shstlabel'>∗</span></sub></label></div><div style='border-top: 1px solid #c4c4c4;padding-top: 3px;padding-bottom:3px;width: 100%'><button id='shouth2vecbtn' onclick='shouth2vec();'> &rightarrow;&nbsp;(3,2...)</button><button id='kimutatasbtn' onclick='shouthKimutatas();'>&#x25A4;</button><button id='shouthbtnreg' onclick='shouth2reg();' style='padding: 1px 3px 6px 4px;'>( )<sup>reg</sup></button></div></td></tr></table>"
+
+function toggleTableRow_det2() {
+    const next = $('#detTable tr:nth(1)');
+    next.toggle("blind", 200);
+};
+
+function closeTableRow_det2() {
+    const next = $('#detTable tr:nth(1)');
+    next.hide("blind", 150);
+};
+
+/* const shouth2zetabtn = "<table width='100%' id='detTable' style='cursor:pointer;background-color:transparent;width: fit-content;'><tr class='parent'><td style='padding:0 50px 0 10px;border: 1px solid #999;border-radius: 10px;display: inline-block;' onclick='toggleTableRow_det2()'>...<span id='ddcimke' style='margin-left:20px;'></span></td></tr><tr class='child' style='display: none;'><td><div style='border-top: 1px solid #c4c4c4;padding:3px 0 5px 0;width: 100%;'><button id='shouth2zetabtn'  onclick='shouth2zeta();'> &rightarrow;&nbsp;&zeta;(...)</button><div class='setregtok'><label for='onlyPari'>Pari</label><input type='checkbox' name='onlyPari' id='onlyPari' style='height:20px;width:20px;vertical-align:middle;margin-right:10px;'><label for='tdern' style='vertical-align:middle;margin-right:3px;'>t(sec)</label><input type='number' id='tdern' value='4' min='0' step='0.1' name='tdern' style='width:50px;margin-right:10px;vertical-align: middle;'></div></div><div class='setregtok' style='border-top: 1px solid #c4c4c4;padding-top: 3px;width: 100%;padding-bottom: 3px;'><button id='shouthregbtn' onclick='shouthReg();'>reg( )</button><label>reg<sup>10</sup><sub><span class='shstlabel'>⧢</span></sub></label><label class='switch' style='bottom:2px;margin:0 6px 0 4px;'><input id='zetaregsht' type='checkbox'><span class='slider round'></span></label><label style='margin-right:20px;'>reg<sup>10</sup><sub><span class='shstlabel'>∗</span></sub></label></div><div style='border-top: 1px solid #c4c4c4;padding-top: 3px;padding-bottom:3px;width: 100%'><button id='shouth2vecbtn' onclick='shouth2vec();'> &rightarrow;&nbsp;(3,2...)</button><button id='kimutatasbtn' onclick='shouthKimutatas();'>&#x25A4;</button><button id='shouthbtnreg' onclick='shouth2reg();' style='padding: 1px 3px 6px 4px;'>( )<sup>reg</sup></button></div></td></tr></table>" */
 
 
 var zetareg = false;
@@ -1525,7 +1536,7 @@ function shuffleW() {
         else
             txt = formazxyV(sh, true, true);
 
-        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+        document.getElementById("shouth").innerHTML = wfejlec + txt /*+  shouth2zetabtn */ ;
 
         txt = txt.replaceAll("clearOv();setOvelem(this);", "");
         inStore(sh, txt);
@@ -1581,7 +1592,7 @@ function derivGen(muv) {
             var txt = formazxyV(sh, true, true)
         }
 
-        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+        document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
         txt = txt.replaceAll("clearOv();setOvelem(this);", "");
         inStore(sh, txt);
@@ -1697,7 +1708,7 @@ function genOutW(muv) {
     if (txt.startsWith(" + "))
         txt = txt.slice(3);
 
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+    document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
     txt = txt.replaceAll("clearOv();setOvelem(this);", "");
     inStore(dst, txt);
@@ -1738,7 +1749,7 @@ function derivGenOutW(muv) {
     else {
         var txt = formazxyV(sh, true, true)
     }
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+    document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
     txt = txt.replaceAll("clearOv();setOvelem(this);", "");
     inStore(sh, txt);
@@ -1830,7 +1841,7 @@ function genTar(muv) {
     if (txt.startsWith(" + "))
         txt = txt.slice(3);
 
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+    document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
     txt = txt.replaceAll("clearOv();setOvelem(this);", "");
     inStore(dst, txt);
@@ -1871,7 +1882,7 @@ function derivTar(muv) {
     else {
         var txt = formazxyV(sh, true, true)
     }
-    document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+    document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
     txt = txt.replaceAll("clearOv();setOvelem(this);", "");
     inStore(sh, txt);
@@ -2009,7 +2020,7 @@ function concW() {
         if (txt.startsWith(" + "))
             txt = txt.slice(3);
 
-        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+        document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
         txt = txt.replaceAll("clearOv();setOvelem(this);", "");
         inStore(dst, txt);
@@ -2167,7 +2178,7 @@ function stuffleW() {
         if (doutfok < 1)
             jelentes = "<hr/><span style='font-size:70%;color:#3e3e3e;'>" + st[1] + "</span>";
         txt = txt1 + jelentes;
-        document.getElementById("shouth").innerHTML = wfejlec + txt + shouth2zetabtn;
+        document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
         txt = txt.replaceAll("clearOv();setOvelem(this);", "");
         inStore(dst, txt1);
@@ -3762,7 +3773,7 @@ function setAnimKeplet(elem) {
 };
 
 function setAnimTime(t) {
-    root.style.setProperty('--anim-time', t * 0.5 + "s")
+    root.style.setProperty('--anim-time', t * 0.5 + "s");
 };
 
 function alapAnim() {
@@ -3972,7 +3983,8 @@ function shouthReg() {
         vL = xyList_Ov(vL).filter(y => y[0] != 0);
     };
     var txt = formazxyV(vL, true, true);
-    elem.innerHTML = txt + shouth2zetabtn;
+    closeTableRow_det2();
+    elem.innerHTML = txt /* + shouth2zetabtn */ ;
     txt = "<div class='reglabel'>(reg<sup>10</sup><sub><span class='shstlabel'>" + regjel + "</span></sub>) &rightarrow; </div>" + txt;
     inStore(vL, txt);
 };
@@ -4024,6 +4036,7 @@ function shouth2pari() {
 };
 
 function shouth2zeta() {
+    closeTableRow_det2();
     const elem = document.getElementById('shouth');
     const t = document.getElementById("tdern").value * 1000;
     const toPari = document.getElementById("onlyPari").checked;
@@ -4087,11 +4100,12 @@ function shouth2reg() {
             var c = this.getAttribute('data-c') * 1;
             vL.push([c, xy, "y"])
         }
+        closeTableRow_det2();
     });
 
     var txt = "<div id='wform'></div>";
     txt += formazxyMonom(vL);
-    elem.innerHTML = txt + shouth2zetabtn;
+    elem.innerHTML = txt /* + shouth2zetabtn */ ;
     document.getElementById("wform").outerHTML = wfejlec;
     document.getElementById("w1w2tok").innerHTML = "[" + document.getElementById("w1w2tok").innerHTML + "]<sup>reg</sup>";
     txt = txt.replace("<div id='wform'></div>", "")
@@ -4136,7 +4150,8 @@ function formazVec3List(vL) {
 
 function shouth2vec() {
     var elem = document.getElementById("shouth");
-    elem.innerHTML = formazVec3List(shouth2vec4());
+    elem.innerHTML = formazVec3List(shouth2vec3());
+    closeTableRow_det2();
 };
 
 function copy2Clipboard() {
@@ -4203,6 +4218,7 @@ function shouthKimutatas() {
     tbl += "<td style='font-weight:800;'>" + _.sum(db) + "</td></tr></table>";
     const kijel = "<div id ='kmkijelzo'></div>";
     elem.innerHTML = tbl + kijel;
+    closeTableRow_det2();
 }
 
 // tree of derivation
@@ -6211,14 +6227,6 @@ function quasiDeriv(c, n, w) {
             out.push(v);
     };
     out = xyList_OvFrac(out);
-
-    /*   if (document.getElementById("xymonom").checked)
-          var txt = formazxyMonom(out);
-      else {
-          var txt = formazxyV(out, true, true)
-      }
-
-      document.getElementById("shouth").innerHTML = txt + shouth2zetabtn; */
     return out;
 };
 
@@ -6229,13 +6237,6 @@ function quasiDerivk(c, n, k, w) {
     for (var i = 1; i < k; i++)
         vL = quasiDeriv(c, n, vL);
     vL = xyList_OvFrac(vL);
-
-    /*   if (document.getElementById("xymonom").checked)
-          var txt = formazxyMonom(vL);
-      else {
-          var txt = formazxyV(vL, true, true)
-      };
-      document.getElementById("shouth").innerHTML = txt + shouth2zetabtn; */
     return vL;
 };
 
@@ -6345,13 +6346,6 @@ function quasiDerivkInt(c, n, k, w) {
     for (var i = 1; i < k; i++)
         vL = quasiDerivInt(c, n, vL);
     vL = xyList_Ov(vL);
-
-    /*   if (document.getElementById("xymonom").checked)
-          var txt = formazxyMonom(vL);
-      else {
-          var txt = formazxyV(vL, true, true)
-      };
-      document.getElementById("shouth").innerHTML = txt + shouth2zetabtn; */
     return vL;
 };
 
