@@ -53,9 +53,10 @@ function str2float(str) {
 };
 
 function elemClick(id, time, inline, postscroll) {
-    const villog = document.getElementsByClassName("clicked").item(0);
+    /* const villog = document.getElementsByClassName("clicked").item(0);
     if (villog != undefined)
-        villog.classList.remove("clicked");
+        villog.classList.remove("clicked"); */
+    document.querySelectorAll('.clicked').forEach(function(e) { e.classList.remove("clicked") });
     var elem = undefined;
     if (typeof id == "string") {
         id = "#" + id;
