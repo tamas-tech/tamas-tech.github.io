@@ -140,7 +140,9 @@ function undoStore() {
 
 function storeUpdindx(indx) {
     $('#pzoutr,#tarnyil').remove();
-    shtuffleW();
+    $('#shoutstore .lastviewer.lastbe').removeClass('lastbe');
+    $('#shoutstore .lastprebtn.lastbe').removeClass('lastbe');
+    //shtuffleW();
     Store["v" + indx] = [...curr_v];
     Store["txt" + indx] = curr_txt;
     Store["fej" + indx] = storefej;
@@ -149,6 +151,7 @@ function storeUpdindx(indx) {
     $('.lastviewer[data-view=' + indx + ']').html(Store["txt" + indx]);
     $('.lastprebtn:nth(' + (indx - 1) + ')').html((Store["fej" + indx] + "<button class='store2w1' onclick='tar2w(this,1);'>w1</button><button class='store2w2' onclick='tar2w(this,2);'>w2</button><input type='checkbox' class='tarcheckbox' onchange='settarcel(this);'/>") || "&#x2205;");
     $('.lastprebtn:nth(' + (indx - 1) + ')').after('<span id="tarnyil">◀</span>');
+    $('#shoutstore .lastviewer:nth(' + (indx - 1) + ')').addClass('lastbe');
     var w = []
     var txt = "";
     for (var j = 1; j <= Store.n; j++)
@@ -164,9 +167,14 @@ function storeUpdindx(indx) {
     lasttarcel = tarcel;
     tarcel = 0;
     $('#tarcelkij').removeClass('shown').html(tarcel);
+    $('#shouth').addClass('villbgdark');
+    setTimeout(() => { $('#shouth').removeClass('villbgdark') }, 500);
     const kij = $('.lastviewer[data-view=' + indx + ']');
     kij.addClass('villbgdark');
     setTimeout(() => { kij.removeClass('villbgdark'); }, 500);
+    if (lasttarcel > 0) {
+        setTimeout(() => { $('#shoutstore .lastprebtn:nth(' + (lasttarcel - 1) + ')').addClass('lastbe'); }, 20);
+    }
 };
 
 function updOpenedStore() {
@@ -228,6 +236,7 @@ function settarcel(e) {
 
 function shiftStore() {
     //$(btn).removeClass('dumb');
+    $('#shoutstore .clickedw').removeClass('clickedw');
     if (tarcel == 0) {
         const L = Store.L * 1;
         const n = Store.n * 1;
@@ -266,10 +275,14 @@ function shiftStore() {
             setTimeout(() => { $('#shouth').removeClass('villbgdark') }, 300);
         };
         $('#pzoutr,#tarnyil').remove();
+        $('#shoutstore .lastviewer.lastbe').removeClass('lastbe');
+        $('#shoutstore .lastprebtn.lastbe').removeClass('lastbe');
         lasttarcel = n + 1;
         tarcel = 0;
-        if (lasttarcel > 0)
+        if (lasttarcel > 0) {
             $('.lastprebtn:nth(' + (lasttarcel - 1) + ')').after('<span id="tarnyil">◀</span>');
+            $('#shoutstore .lastviewer:nth(' + lasttarcel + ')').addClass('lastbe');
+        }
         updLstore();
     } else
         storeUpdindx(tarcel);
@@ -355,8 +368,10 @@ function tglStore(e) {
     sto.html(txt);
     $('button.store2w1,button.store2w2').on('click', function(e) { e.stopPropagation(); });
     $('input.tarcheckbox').on('click input', function(e) { e.stopPropagation(); });
-    if (lasttarcel > 0)
+    if (lasttarcel > 0) {
         $('.lastprebtn:nth(' + (lasttarcel - 1) + ')').after('<span id="tarnyil">◀</span>');
+        $('#shoutstore .lastviewer:nth(' + lasttarcel + ')').addClass('lastbe');
+    }
 };
 
 function closeStore() {
@@ -1759,11 +1774,19 @@ function derivGenOutW(muv) {
 /// Tárazás
 
 function tar2w(elem, num) {
+    if (num == "1") {
+        $('#shoutstore .store2w1.clickedw').removeClass('clickedw');
+    } else
+        $('#shoutstore .store2w2.clickedw').removeClass('clickedw');
     var indx = $(elem).parent().prev().attr('data-back');
     if (indx)
         document.getElementById("w" + num).value = "tar" + indx;
     else
         document.getElementById("w" + num).value = "tarsum";
+    if (num == "1") {
+        $(elem).addClass('clickedw');
+    } else
+        $(elem).addClass('clickedw');
     changeParam();
 };
 
