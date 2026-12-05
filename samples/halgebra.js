@@ -4007,7 +4007,7 @@ function shouthReg() {
         vL = xyList_Ov(vL).filter(y => y[0] != 0);
     };
     var txt = formazxyV(vL, true, true);
-    closeTableRow_det2();
+    //closeTableRow_det2();
     elem.innerHTML = txt /* + shouth2zetabtn */ ;
     txt = "<div class='reglabel'>(reg<sup>10</sup><sub><span class='shstlabel'>" + regjel + "</span></sub>) &rightarrow; </div>" + txt;
     inStore(vL, txt);
@@ -4060,7 +4060,7 @@ function shouth2pari() {
 };
 
 function shouth2zeta() {
-    closeTableRow_det2();
+    //closeTableRow_det2();
     const elem = document.getElementById('shouth');
     const t = document.getElementById("tdern").value * 1000;
     const toPari = document.getElementById("onlyPari").checked;
@@ -4124,7 +4124,7 @@ function shouth2reg() {
             var c = this.getAttribute('data-c') * 1;
             vL.push([c, xy, "y"])
         }
-        closeTableRow_det2();
+        //closeTableRow_det2();
     });
 
     var txt = "<div id='wform'></div>";
@@ -4175,7 +4175,7 @@ function formazVec3List(vL) {
 function shouth2vec() {
     var elem = document.getElementById("shouth");
     elem.innerHTML = formazVec3List(shouth2vec3());
-    closeTableRow_det2();
+    //closeTableRow_det2();
 };
 
 function copy2Clipboard() {
@@ -4242,7 +4242,7 @@ function shouthKimutatas() {
     tbl += "<td style='font-weight:800;'>" + _.sum(db) + "</td></tr></table>";
     const kijel = "<div id ='kmkijelzo'></div>";
     elem.innerHTML = tbl + kijel;
-    closeTableRow_det2();
+    //closeTableRow_det2();
 }
 
 // tree of derivation
