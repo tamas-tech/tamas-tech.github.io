@@ -174,7 +174,8 @@ function storeUpdindx(indx) {
     setTimeout(() => { kij.removeClass('villbgdark'); }, 500);
     if (lasttarcel > 0) {
         setTimeout(() => { $('#shoutstore .lastprebtn:nth(' + (lasttarcel - 1) + ')').addClass('lastbe'); }, 20);
-    }
+    };
+    updLstore();
 };
 
 function updOpenedStore() {
