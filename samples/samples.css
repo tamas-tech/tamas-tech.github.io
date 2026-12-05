@@ -2760,6 +2760,12 @@ span.kepletvalaszto.selected {
     pointer-events: none;
 }
 
+.lastviewer.lastbe {
+    border: 1px solid #989f56;
+    background-color: #fbfa8fe5;
+    box-shadow: 0 0 7px 3px #ccb971;
+}
+
 .lastviewer .negstore {
     font-weight: 800;
     color: red;
@@ -2793,6 +2799,12 @@ span.kepletvalaszto.selected {
     min-width: 30px;
     text-align: center;
 }
+
+#shoutstore .lastprebtn.lastbe {
+    background-color: #fbfa8fe5;
+    box-shadow: 0 0 7px 3px #ccb971
+}
+
 
 #lstore {
     margin-left: 10px;
@@ -3807,6 +3819,12 @@ button.store2w2 {
 
 button.store2w2 {
     margin-right: 15px;
+}
+
+button.store2w1.clickedw,
+button.store2w2.clickedw {
+    background-color: #fff071;
+    box-shadow: 0 0 5px 2px #777717bd;
 }
 
 .tarcheckbox {
