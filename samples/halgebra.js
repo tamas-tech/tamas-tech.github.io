@@ -1256,7 +1256,8 @@ function w2xysor(str) {
     if (/tar(\d+|sum)/.test(str))
         return str;
     else if (/\d/.test(str))
-        str = str.replace(/(\d)/g, "^$1").match(/(x(\^\d)?)|(y(\^\d)?)|\+(\d)?|\-(\d)?|^[\+\-]?(\d)?/g).map(y => pow2xysor(y)).join('');
+    //str = str.replace(/(\d)/g, "^$1").match(/(x(\^\d)?)|(y(\^\d)?)|\+(\d)?|\-(\d)?|^[\+\-]?(\d)?/g).map(y => pow2xysor(y)).join('');
+        str = str.replace(/(\-?\d)/g, "^$1").match(/(x(\^\-?\d)?)|(y(\^\-?\d)?)|\+(\-?\d)?|\-(\-?\d)?|^[\+\-]?(\-?\d)?/g).map(y => pow2xysor(y)).join('');
     return str
 };
 
@@ -2014,6 +2015,30 @@ function xystuffle(s1, s2) {
     return result;
 };
 
+function levagElolrol(str, ch, k) {
+    if (k <= 0) return str;
+    const regex = new RegExp(`^${ch}{1,${k}}`);
+    return str.replace(regex, "");
+};
+
+function levagVegrol(str, ch, k) {
+    if (k <= 0) return str;
+    const regex = new RegExp(`${ch}{1,${k}}$`);
+    return str.replace(regex, "");
+};
+
+function finomConc(s1, s2) {
+    if (/\w\^-\d/.test(s1)) {
+        var ss1 = s1.split("^");
+        st = out_ci(levagElolrol(s2, ss1[0], Math.abs(ss1[1] * 1)));
+    } else if (/\w\^-\d/.test(s2)) {
+        var ss2 = s2.split("^");
+        st = out_ci(levagVegrol(s1, ss2[0], Math.abs(ss2[1] * 1)));
+    } else
+        st = out_ci(s1 + s2);
+    return st;
+};
+
 function concW() {
     const v1 = document.getElementById("w1").value;
     const v2 = document.getElementById("w2").value;
@@ -2022,7 +2047,7 @@ function concW() {
     } else {
         const s1 = in1_ci(w2xysor(v1)).toLowerCase();
         const s2 = in2_ci(w2xysor(v2)).toLowerCase();
-        const st = out_ci(s1 + s2);
+        var st = finomConc(s1, s2) || "";
         const n = doutfok;
         var fakt = 1;
         if (doutfakt)
@@ -2059,7 +2084,8 @@ function polyConc(m1, m2) {
         ];
     for (let x of m1) {
         for (let y of m2) {
-            out.push([x[0] * y[0], x[1] + y[1]])
+            //out.push([x[0] * y[0], x[1] + y[1]])
+            out.push([x[0] * y[0], finomConc(x[1], y[1])]);
         }
     };
     var out1 = _.groupBy(out, y => y[1]);
@@ -3542,7 +3568,11 @@ function pow2xysor(str) {
         return str;
     else {
         const b = str.split("^");
-        return b[0].repeat(b[1] * 1);
+        const m = b[1] * 1;
+        if (m > 0)
+            return b[0].repeat(m);
+        else
+            return str;
     }
 };
 
@@ -4065,8 +4095,10 @@ function shouth2zeta() {
     const t = document.getElementById("tdern").value * 1000;
     const toPari = document.getElementById("onlyPari").checked;
     var fejtxt = "";
+
     if (!nofejlec && document.getElementById("wform") != undefined)
         fejtxt = document.getElementById("wform").outerHTML || "";
+
     var shnoa = shouth2pari();
     var sh = shnoa[0];
     const noA = shnoa[1];
