@@ -2030,12 +2030,12 @@ function levagVegrol(str, ch, k) {
 function finomConc(s1, s2) {
     if (/\w\^-\d/.test(s1)) {
         var ss1 = s1.split("^");
-        st = out_ci(levagElolrol(s2, ss1[0], Math.abs(ss1[1] * 1)));
+        st = levagElolrol(s2, ss1[0], Math.abs(ss1[1] * 1));
     } else if (/\w\^-\d/.test(s2)) {
         var ss2 = s2.split("^");
-        st = out_ci(levagVegrol(s1, ss2[0], Math.abs(ss2[1] * 1)));
+        st = levagVegrol(s1, ss2[0], Math.abs(ss2[1] * 1));
     } else
-        st = out_ci(s1 + s2);
+        st = s1 + s2;
     return st;
 };
 
@@ -2047,7 +2047,7 @@ function concW() {
     } else {
         const s1 = in1_ci(w2xysor(v1)).toLowerCase();
         const s2 = in2_ci(w2xysor(v2)).toLowerCase();
-        var st = finomConc(s1, s2) || "";
+        var st = out_ci(finomConc(s1, s2)) || "";
         const n = doutfok;
         var fakt = 1;
         if (doutfakt)
@@ -2084,7 +2084,7 @@ function polyConc(m1, m2) {
         ];
     for (let x of m1) {
         for (let y of m2) {
-            //out.push([x[0] * y[0], x[1] + y[1]])
+            //out.push([x[0] * y[0], x[1] + y[1]]);
             out.push([x[0] * y[0], finomConc(x[1], y[1])]);
         }
     };
