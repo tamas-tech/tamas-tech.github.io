@@ -4178,6 +4178,36 @@ function shouth2vec() {
     //closeTableRow_det2();
 };
 
+function phifgv0() {
+    var vL = [];
+    $("#shouth .hreg").each(function() {
+        var xy = this.getAttribute('data-reg');
+        var c = this.getAttribute('data-c') * 1;
+        xy = xy2vec(xy);
+        xy = usigma0(xy[0]).map(y => [Fraction(c * y[0]), yvec2xy(y[1])]);
+        vL.push(xy)
+    });
+    vL = xyList_OvFrac(_.flatten(vL));
+    return vL;
+}
+
+function phifgv() {
+    var elem = document.getElementById("shouth");
+    const phixy = phifgv0();
+    var txt = "<div id='wform'></div>";
+    if (document.getElementById("xymonom").checked)
+        txt += formazxyMonom(phixy);
+    else {
+        txt += formazxyV(phixy, true, true)
+    }
+    elem.innerHTML = txt;
+    document.getElementById("wform").outerHTML = wfejlec;
+    document.getElementById("w1w2tok").innerHTML = "&phi;(" + document.getElementById("w1w2tok").innerHTML + ")";
+    txt = txt.replace("<div id='wform'></div>", "")
+    storefej = "&phi;(" + storefej + ")";
+    inStore(phixy, txt);
+};
+
 function copy2Clipboard() {
     var txt = document.getElementById("shouth").innerText.replaceAll(" ", "");
     if (!nofejlec && txt.indexOf("\n") > 0)
