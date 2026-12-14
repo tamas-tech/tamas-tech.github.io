@@ -4335,6 +4335,12 @@ function showVecsY(elem, i) {
         w1w2forma(allas);
         storefej = storefej + "&rightarrow;y<sup>" + i + "</sup>(..)x<sup>" + Xe + "</sup>";
         inStore(tag, txt);
+    } else {
+        txt = "";
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;y<sup>" + Ye + "</sup>(..)x<sup>" + j + "</sup>";
+        inStore([], txt);
     };
     kijelzo.innerHTML = txt;
 
@@ -4353,6 +4359,12 @@ function showVecsX(elem, j) {
         w1w2forma(allas);
         storefej = storefej + "&rightarrow;y<sup>" + Ye + "</sup>(..)x<sup>" + j + "</sup>";
         inStore(tag, txt);
+    } else {
+        txt = "";
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;y<sup>" + Ye + "</sup>(..)x<sup>" + j + "</sup>";
+        inStore([], txt);
     };
     kijelzo.innerHTML = txt;
 
