@@ -4410,6 +4410,7 @@ function shouthYwX() {
     setTimeout(() => {
         $('#shouth #kmtbl tr:nth(0) td:nth(1)').trigger('click');
         $('#shouth #kmtbl tr:nth(1) td:nth(1)').trigger('click');
+        elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 200);
 };
 
