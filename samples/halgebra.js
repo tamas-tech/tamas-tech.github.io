@@ -4329,14 +4329,19 @@ function showVecsY(elem, i) {
     var Xe = $('#shouth #kmtbl tr:nth(1) td.keresztelem').html();
     var txt = "Nincsen y<sup>" + i + "</sup>&bullet;w&bullet;x<sup>" + Xe + "</sup> irreguláris tag."
     var tag = kmYwX[i + "-" + Xe];
+    const e = 1 * i;
+    const v = 0 - 1 * Xe;
     if (tag != undefined) {
+        if (v > 0)
+            tag = tag.map(y => [y[0], y[1].slice(e, v)]);
+        else
+            tag = tag.map(y => [y[0], y[1].slice(e)]);
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
         storefej = storefej + "&rightarrow;y<sup>" + i + "</sup>(..)x<sup>" + Xe + "</sup>";
         inStore(tag, txt);
     } else {
-        txt = "";
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
         storefej = storefej + "&rightarrow;y<sup>" + i + "</sup>(..)x<sup>" + Xe + "</sup>";
@@ -4353,14 +4358,19 @@ function showVecsX(elem, j) {
     var Ye = $('#shouth #kmtbl tr:nth(0) td.keresztelem').html();
     var txt = "Nincsen y<sup>" + Ye + "</sup>&bullet;w&bullet;x<sup>" + j + "</sup> irreguláris tag."
     var tag = kmYwX[Ye + "-" + j];
+    const e = 1 * Ye;
+    const v = 0 - 1 * j;
     if (tag != undefined) {
+        if (v > 0)
+            tag = tag.map(y => [y[0], y[1].slice(e, v)]);
+        else
+            tag = tag.map(y => [y[0], y[1].slice(e)]);
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
         storefej = storefej + "&rightarrow;y<sup>" + Ye + "</sup>(..)x<sup>" + j + "</sup>";
         inStore(tag, txt);
     } else {
-        txt = "";
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
         storefej = storefej + "&rightarrow;y<sup>" + Ye + "</sup>(..)x<sup>" + j + "</sup>";
