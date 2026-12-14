@@ -4040,6 +4040,7 @@ function shouthReg() {
     //closeTableRow_det2();
     elem.innerHTML = txt /* + shouth2zetabtn */ ;
     txt = "<div class='reglabel'>(reg<sup>10</sup><sub><span class='shstlabel'>" + regjel + "</span></sub>) &rightarrow; </div>" + txt;
+    console.log(vL, txt)
     inStore(vL, txt);
 };
 
@@ -4274,7 +4275,7 @@ function showVecs(elem, i, vec) {
     kijelzo.innerHTML = txt.slice(0, -2);
 };
 
-function shouthKimutatas() {
+function shouthKimutatasE() {
     kmVecs = [];
     const elem = document.getElementById("shouth");
     var vL = [];
@@ -4295,7 +4296,7 @@ function shouthKimutatas() {
         kmVecs.push(vl);
     });
     const n = c.length;
-    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:KatexMath;'><tr><td>C</td>";
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td>C</td>";
     for (var i = 0; i < n; i++)
         tbl += "<td onclick='showVecs(this," + i + ",true)'>" + c[i] + "</td>";
     tbl += "<td style='font-weight:800;'>&sum;</td></tr><tr><td>#</td>";
@@ -4305,7 +4306,90 @@ function shouthKimutatas() {
     const kijel = "<div id ='kmkijelzo'></div>";
     elem.innerHTML = tbl + kijel;
     //closeTableRow_det2();
-}
+};
+
+var Ywx = [];
+var ywX = [];
+var kmYwX = {};
+
+function groupStringsByStartYAndEndX(strList) {
+    return _.groupBy(strList, str => {
+        const startY = (str[1].match(/^y+/) || [''])[0].length;
+        const endX = (str[1].match(/x+$/) || [''])[0].length;
+        Ywx.push(startY);
+        ywX.push(endX);
+        return `${startY}-${endX}`;
+    });
+};
+
+function showVecsY(elem, i) {
+    const kijelzo = document.getElementById("kmkijelzo");
+    $('#shouth #kmtbl tr:nth(0) td.keresztelem').removeClass('keresztelem');
+    $(elem).addClass('keresztelem');
+    var Xe = $('#shouth #kmtbl tr:nth(1) td.keresztelem').html();
+    var txt = "Nincsen y<sup>" + i + "</sup>&bullet;w&bullet;x<sup>" + Xe + "</sup> irreguláris tag."
+    var tag = kmYwX[i + "-" + Xe];
+    if (tag != undefined) {
+        txt = formazxyMonom(tag);
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;y<sup>" + i + "</sup>(..)x<sup>" + Xe + "</sup>";
+        inStore(tag, txt);
+    };
+    kijelzo.innerHTML = txt;
+
+};
+
+function showVecsX(elem, j) {
+    const kijelzo = document.getElementById("kmkijelzo");
+    $('#shouth #kmtbl tr:nth(1) td.keresztelem').removeClass('keresztelem');
+    $(elem).addClass('keresztelem');
+    var Ye = $('#shouth #kmtbl tr:nth(0) td.keresztelem').html();
+    var txt = "Nincsen y<sup>" + Ye + "</sup>&bullet;w&bullet;x<sup>" + j + "</sup> irreguláris tag."
+    var tag = kmYwX[Ye + "-" + j];
+    if (tag != undefined) {
+        txt = formazxyMonom(tag);
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;y<sup>" + Ye + "</sup>(..)x<sup>" + j + "</sup>";
+        inStore(tag, txt);
+    };
+    kijelzo.innerHTML = txt;
+
+};
+
+function shouthYwX() {
+    kmYwX = {};
+    Ywx = [];
+    ywX = [];
+    const elem = document.getElementById("shouth");
+    var vL = [];
+    $("#shouth .hreg").each(function() {
+        var xy = this.getAttribute('data-reg');
+        var c = this.getAttribute('data-c') * 1;
+        vL.push([c, xy])
+    });
+
+    kmYwX = groupStringsByStartYAndEndX(vL);
+    Ywx = _.uniq(Ywx);
+    ywX = _.uniq(ywX);
+
+    const ny = Ywx.length;
+    const nx = ywX.length;
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td>y<sup>i</sup></td>";
+    for (var i = 0; i < ny; i++)
+        tbl += "<td onclick='showVecsY(this," + Ywx[i] + ")'>" + Ywx[i] + "</td>";
+    tbl += "</tr><tr><td>x<sup>j</sup></td>";
+    for (var j = 0; j < nx; j++)
+        tbl += "<td onclick='showVecsX(this," + ywX[j] + ")'>" + ywX[j] + "</td>";
+    tbl += "</tr></table>";
+    const kijel = "<div id ='kmkijelzo'></div>";
+    elem.innerHTML = tbl + kijel;
+    setTimeout(() => {
+        $('#shouth #kmtbl tr:nth(0) td:nth(1)').trigger('click');
+        $('#shouth #kmtbl tr:nth(1) td:nth(1)').trigger('click');
+    }, 100);
+};
 
 // tree of derivation
 
