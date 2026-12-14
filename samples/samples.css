@@ -2660,7 +2660,6 @@ span.kepletvalaszto.selected {
 
 .shstlabel {
     font-size: larger;
-    margin-left: -0.2em;
     vertical-align: -3px;
 }
 
@@ -3118,6 +3117,7 @@ table#penttbl .animkeplet {
 #shouthregbtn,
 #kimutatasbtn,
 #shouthbtnreg,
+#shouthywxbtn,
 #shouthbtnphi{
     cursor: pointer;
     border: 1px solid #888;
@@ -3201,7 +3201,8 @@ background-color: #eaeaea;
     margin-top: 10px;
     border: 1px solid #c4c4c4;
     padding: 0 5px;
-    background-color: #fff
+    background-color: #fff;
+    font-family: Cambria Math;
 }
 
 #descout .desctbl {
