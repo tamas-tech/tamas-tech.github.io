@@ -4275,7 +4275,7 @@ function showVecs(elem, i, vec) {
     kijelzo.innerHTML = txt.slice(0, -2);
 };
 
-function shouthKimutatasE() {
+function shouthKimutatas() {
     kmVecs = [];
     const elem = document.getElementById("shouth");
     var vL = [];
@@ -4330,10 +4330,10 @@ function showVecsY(elem, i) {
     var txt = "Nincsen y<sup>" + i + "</sup>&bullet;w&bullet;x<sup>" + Xe + "</sup> irreguláris tag."
     var tag = kmYwX[i + "-" + Xe];
     const e = 1 * i;
-    const v = 0 - 1 * Xe;
+    const v = 1 * Xe;
     if (tag != undefined) {
         if (v > 0)
-            tag = tag.map(y => [y[0], y[1].slice(e, v)]);
+            tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
         else
             tag = tag.map(y => [y[0], y[1].slice(e)]);
         txt = formazxyMonom(tag);
@@ -4359,10 +4359,10 @@ function showVecsX(elem, j) {
     var txt = "Nincsen y<sup>" + Ye + "</sup>&bullet;w&bullet;x<sup>" + j + "</sup> irreguláris tag."
     var tag = kmYwX[Ye + "-" + j];
     const e = 1 * Ye;
-    const v = 0 - 1 * j;
+    const v =  1 * j;
     if (tag != undefined) {
         if (v > 0)
-            tag = tag.map(y => [y[0], y[1].slice(e, v)]);
+            tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
         else
             tag = tag.map(y => [y[0], y[1].slice(e)]);
         txt = formazxyMonom(tag);
