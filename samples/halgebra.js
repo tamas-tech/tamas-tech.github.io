@@ -4339,7 +4339,7 @@ function showVecsY(elem, i) {
         txt = "";
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
-        storefej = storefej + "&rightarrow;y<sup>" + Ye + "</sup>(..)x<sup>" + j + "</sup>";
+        storefej = storefej + "&rightarrow;y<sup>" + i + "</sup>(..)x<sup>" + Xe + "</sup>";
         inStore([], txt);
     };
     kijelzo.innerHTML = txt;
@@ -4383,8 +4383,8 @@ function shouthYwX() {
     });
 
     kmYwX = groupStringsByStartYAndEndX(vL);
-    Ywx = _.uniq(Ywx);
-    ywX = _.uniq(ywX);
+    Ywx = _.uniq(Ywx).sort();
+    ywX = _.uniq(ywX).sort();
 
     const ny = Ywx.length;
     const nx = ywX.length;
@@ -4400,7 +4400,7 @@ function shouthYwX() {
     setTimeout(() => {
         $('#shouth #kmtbl tr:nth(0) td:nth(1)').trigger('click');
         $('#shouth #kmtbl tr:nth(1) td:nth(1)').trigger('click');
-    }, 100);
+    }, 200);
 };
 
 // tree of derivation
