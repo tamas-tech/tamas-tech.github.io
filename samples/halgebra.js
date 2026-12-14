@@ -4311,6 +4311,8 @@ function shouthKimutatas() {
 var Ywx = [];
 var ywX = [];
 var kmYwX = {};
+var XwYlevag = false;
+var YwXlevag = false;
 
 function groupStringsByStartYAndEndX(strList) {
     return _.groupBy(strList, str => {
@@ -4332,10 +4334,11 @@ function showVecsY(elem, i) {
     const e = 1 * i;
     const v = 1 * Xe;
     if (tag != undefined) {
-        if (v > 0)
-            tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
-        else
-            tag = tag.map(y => [y[0], y[1].slice(e)]);
+        if (YwXlevag)
+            if (v > 0)
+                tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
+            else
+                tag = tag.map(y => [y[0], y[1].slice(e)]);
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
@@ -4348,7 +4351,6 @@ function showVecsY(elem, i) {
         inStore([], txt);
     };
     kijelzo.innerHTML = txt;
-
 };
 
 function showVecsX(elem, j) {
@@ -4359,12 +4361,13 @@ function showVecsX(elem, j) {
     var txt = "Nincsen y<sup>" + Ye + "</sup>&bullet;w&bullet;x<sup>" + j + "</sup> irreguláris tag."
     var tag = kmYwX[Ye + "-" + j];
     const e = 1 * Ye;
-    const v =  1 * j;
+    const v = 1 * j;
     if (tag != undefined) {
-        if (v > 0)
-            tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
-        else
-            tag = tag.map(y => [y[0], y[1].slice(e)]);
+        if (YwXlevag)
+            if (v > 0)
+                tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
+            else
+                tag = tag.map(y => [y[0], y[1].slice(e)]);
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
@@ -4380,7 +4383,13 @@ function showVecsX(elem, j) {
 
 };
 
+function setYwXlevag(e) {
+    YwXlevag = e.checked;
+    $('#shouth #kmtbl tr:nth(0) td.keresztelem').trigger('click');
+};
+
 function shouthYwX() {
+    YwXlevag = false;
     kmYwX = {};
     Ywx = [];
     ywX = [];
@@ -4398,7 +4407,8 @@ function shouthYwX() {
 
     const ny = Ywx.length;
     const nx = ywX.length;
-    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td>y<sup>i</sup></td>";
+    const p = '<input type="checkbox" id="ywxlevag" onchange="setYwXlevag(this);" style="height:20px;width:20px;"></br>'
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>y<sup>i</sup></td>";
     for (var i = 0; i < ny; i++)
         tbl += "<td onclick='showVecsY(this," + Ywx[i] + ")'>" + Ywx[i] + "</td>";
     tbl += "</tr><tr><td>x<sup>j</sup></td>";
@@ -4408,11 +4418,121 @@ function shouthYwX() {
     const kijel = "<div id ='kmkijelzo'></div>";
     elem.innerHTML = tbl + kijel;
     setTimeout(() => {
-        $('#shouth #kmtbl tr:nth(0) td:nth(1)').trigger('click');
+        $('#shouth #kmtbl tr:nth(0) td:nth(2)').trigger('click');
         $('#shouth #kmtbl tr:nth(1) td:nth(1)').trigger('click');
         elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 200);
 };
+
+function groupStringsByStartXAndEndY(strList) {
+    return _.groupBy(strList, str => {
+        const startX = (str[1].match(/^x+/) || [''])[0].length;
+        const endY = (str[1].match(/y+$/) || [''])[0].length;
+        Ywx.push(startX);
+        ywX.push(endY);
+        return `${startX}-${endY}`;
+    });
+};
+
+function showVecsYr(elem, i) {
+    const kijelzo = document.getElementById("kmkijelzo");
+    $('#shouth #kmtbl tr:nth(0) td.keresztelem').removeClass('keresztelem');
+    $(elem).addClass('keresztelem');
+    var Xe = $('#shouth #kmtbl tr:nth(1) td.keresztelem').html();
+    var txt = "Nincsen x<sup>" + i + "</sup>&bullet;w&bullet;y<sup>" + Xe + "</sup> reguláris tag."
+    var tag = kmYwX[i + "-" + Xe];
+    const e = 1 * i;
+    const v = 1 * Xe;
+    if (tag != undefined) {
+        if (XwYlevag)
+            if (e * v > 0)
+                tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
+            else
+                tag = tag.map(y => [y[0], y[1].slice(e)]);
+        txt = formazxyMonom(tag);
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;x<sup>" + i + "</sup>(..)y<sup>" + Xe + "</sup>";
+        inStore(tag, txt);
+    } else {
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;x<sup>" + i + "</sup>(..)y<sup>" + Xe + "</sup>";
+        inStore([], txt);
+    };
+    kijelzo.innerHTML = txt;
+};
+
+function showVecsXr(elem, j) {
+    const kijelzo = document.getElementById("kmkijelzo");
+    $('#shouth #kmtbl tr:nth(1) td.keresztelem').removeClass('keresztelem');
+    $(elem).addClass('keresztelem');
+    var Ye = $('#shouth #kmtbl tr:nth(0) td.keresztelem').html();
+    var txt = "Nincsen x<sup>" + Ye + "</sup>&bullet;w&bullet;y<sup>" + j + "</sup> reguláris tag."
+    var tag = kmYwX[Ye + "-" + j];
+    const e = 1 * Ye;
+    const v = 1 * j;
+    if (tag != undefined) {
+        if (XwYlevag)
+            if (e * v > 0)
+                tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
+            else
+                tag = tag.map(y => [y[0], y[1].slice(e)]);
+        txt = formazxyMonom(tag);
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;x<sup>" + Ye + "</sup>(..)y<sup>" + j + "</sup>";
+        inStore(tag, txt);
+    } else {
+        const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
+        w1w2forma(allas);
+        storefej = storefej + "&rightarrow;x<sup>" + Ye + "</sup>(..)y<sup>" + j + "</sup>";
+        inStore([], txt);
+    };
+    kijelzo.innerHTML = txt;
+};
+
+function setXwYlevag(e) {
+    XwYlevag = e.checked;
+    $('#shouth #kmtbl tr:nth(0) td.keresztelem').trigger('click');
+};
+
+function shouthXwY() {
+    XwYlevag = false;
+    kmYwX = {};
+    Ywx = [];
+    ywX = [];
+    const elem = document.getElementById("shouth");
+    var vL = [];
+    $("#shouth .hreg").each(function() {
+        var xy = this.getAttribute('data-reg');
+        var c = this.getAttribute('data-c') * 1;
+        vL.push([c, xy])
+    });
+
+    kmYwX = groupStringsByStartXAndEndY(vL);
+    Ywx = _.uniq(Ywx).sort();
+    ywX = _.uniq(ywX).sort();
+
+    const ny = Ywx.length;
+    const nx = ywX.length;
+    const p = '<input type="checkbox" id="xwylevag" onchange="setXwYlevag(this);" style="height:20px;width:20px;"></br>'
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>x<sup>i</sup></td>";
+    for (var i = 0; i < ny; i++)
+        tbl += "<td onclick='showVecsYr(this," + Ywx[i] + ")'>" + Ywx[i] + "</td>";
+    tbl += "</tr><tr><td>y<sup>j</sup></td>";
+    for (var j = 0; j < nx; j++)
+        tbl += "<td onclick='showVecsXr(this," + ywX[j] + ")'>" + ywX[j] + "</td>";
+    tbl += "</tr></table>";
+    const kijel = "<div id ='kmkijelzo'></div>";
+    elem.innerHTML = tbl + kijel;
+    setTimeout(() => {
+        $('#shouth #kmtbl tr:nth(0) td:nth(2)').trigger('click');
+        $('#shouth #kmtbl tr:nth(1) td:nth(1)').trigger('click');
+        elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 200);
+};
+
 
 // tree of derivation
 
