@@ -4381,11 +4381,15 @@ function showVecsY(elem, i) {
     const e = 1 * i;
     const v = 1 * Xe;
     if (tag != undefined) {
-        if (YwXlevag)
-            if (v > 0)
+        if (YwXlevag) {
+            if (e * v > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
-            else
+            } else if (v > 0) {
+                tag = tag.map(y => [y[0], y[1].slice(0, -v)]);
+            } else if (e > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e)]);
+            }
+        };
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
@@ -4410,11 +4414,15 @@ function showVecsX(elem, j) {
     const e = 1 * Ye;
     const v = 1 * j;
     if (tag != undefined) {
-        if (YwXlevag)
-            if (v > 0)
+        if (YwXlevag) {
+            if (e * v > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
-            else
+            } else if (v > 0) {
+                tag = tag.map(y => [y[0], y[1].slice(0, -v)]);
+            } else if (e > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e)]);
+            }
+        };
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
@@ -4432,7 +4440,12 @@ function showVecsX(elem, j) {
 
 function setYwXlevag(e) {
     YwXlevag = e.checked;
-    $('#shouth #kmtbl tr:nth(0) td.keresztelem').trigger('click');
+    $e0 = $('#shouth #kmtbl tr:nth(0) td.keresztelem')
+    $e1 = $('#shouth #kmtbl tr:nth(1) td.keresztelem');
+    if ($e0.html() * 1 > 0)
+        $e0.trigger('click');
+    else if ($e1.html() * 1 > 0)
+        $e1.trigger('click');
 };
 
 function shouthYwX() {
@@ -4455,10 +4468,10 @@ function shouthYwX() {
     const ny = Ywx.length;
     const nx = ywX.length;
     const p = '<input type="checkbox" id="ywxlevag" onchange="setYwXlevag(this);" style="height:20px;width:20px;"></br>'
-    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>y<sup>i</sup></td>";
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>y<sup>i</sup>...</td>";
     for (var i = 0; i < ny; i++)
         tbl += "<td onclick='showVecsY(this," + Ywx[i] + ")'>" + Ywx[i] + "</td>";
-    tbl += "</tr><tr><td>x<sup>j</sup></td>";
+    tbl += "</tr><tr><td>...x<sup>j</sup></td>";
     for (var j = 0; j < nx; j++)
         tbl += "<td onclick='showVecsX(this," + ywX[j] + ")'>" + ywX[j] + "</td>";
     tbl += "</tr></table>";
@@ -4491,11 +4504,15 @@ function showVecsYr(elem, i) {
     const e = 1 * i;
     const v = 1 * Xe;
     if (tag != undefined) {
-        if (XwYlevag)
-            if (e * v > 0)
+        if (XwYlevag) {
+            if (e * v > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
-            else
+            } else if (v > 0) {
+                tag = tag.map(y => [y[0], y[1].slice(0, -v)]);
+            } else if (e > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e)]);
+            }
+        };
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
@@ -4520,11 +4537,15 @@ function showVecsXr(elem, j) {
     const e = 1 * Ye;
     const v = 1 * j;
     if (tag != undefined) {
-        if (XwYlevag)
-            if (e * v > 0)
+        if (XwYlevag) {
+            if (e * v > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e, -v)]);
-            else
+            } else if (v > 0) {
+                tag = tag.map(y => [y[0], y[1].slice(0, -v)]);
+            } else if (e > 0) {
                 tag = tag.map(y => [y[0], y[1].slice(e)]);
+            }
+        };
         txt = formazxyMonom(tag);
         const allas = $('#shH #cshstselecttarto .jtoggler-btn-wrapper.is-active').index();
         w1w2forma(allas);
@@ -4564,10 +4585,10 @@ function shouthXwY() {
     const ny = Ywx.length;
     const nx = ywX.length;
     const p = '<input type="checkbox" id="xwylevag" onchange="setXwYlevag(this);" style="height:20px;width:20px;"></br>'
-    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>x<sup>i</sup></td>";
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>x<sup>i</sup>...</td>";
     for (var i = 0; i < ny; i++)
         tbl += "<td onclick='showVecsYr(this," + Ywx[i] + ")'>" + Ywx[i] + "</td>";
-    tbl += "</tr><tr><td>y<sup>j</sup></td>";
+    tbl += "</tr><tr><td>...y<sup>j</sup></td>";
     for (var j = 0; j < nx; j++)
         tbl += "<td onclick='showVecsXr(this," + ywX[j] + ")'>" + ywX[j] + "</td>";
     tbl += "</tr></table>";
