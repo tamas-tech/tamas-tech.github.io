@@ -4040,8 +4040,10 @@ function shouthReg() {
     //closeTableRow_det2();
     elem.innerHTML = txt /* + shouth2zetabtn */ ;
     txt = "<div class='reglabel'>(reg<sup>10</sup><sub><span class='shstlabel'>" + regjel + "</span></sub>) &rightarrow; </div>" + txt;
-    console.log(vL, txt)
     inStore(vL, txt);
+    setTimeout(() => {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
 };
 
 function togglenoAdm() {
@@ -4135,6 +4137,9 @@ function shouth2zeta() {
     } else {
         elem.innerHTML = fejtxt + sh;
     }
+    setTimeout(() => {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, 50);
 };
 
 function shouth2vec3() {
@@ -4168,6 +4173,9 @@ function shouth2reg() {
     txt = txt.replace("<div id='wform'></div>", "")
     storefej = "[" + storefej + "]<sup>reg</sup>";
     inStore(vL, txt);
+    setTimeout(() => {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
 };
 
 function formazVec3List(vL) {
@@ -4239,6 +4247,9 @@ function phifgv() {
     txt = txt.replace("<div id='wform'></div>", "")
     storefej = "&phi;(" + storefej + ")";
     inStore(phixy, txt);
+    setTimeout(() => {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
 };
 
 function copy2Clipboard() {
@@ -4305,6 +4316,9 @@ function shouthKimutatas() {
     tbl += "<td style='font-weight:800;'>" + _.sum(db) + "</td></tr></table>";
     const kijel = "<div id ='kmkijelzo'></div>";
     elem.innerHTML = tbl + kijel;
+    setTimeout(() => {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
     //closeTableRow_det2();
 };
 
