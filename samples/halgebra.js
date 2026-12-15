@@ -4226,7 +4226,7 @@ function phifgv0() {
         var c = this.getAttribute('data-c') * 1;
         xy = xy2vec(xy);
         xy = usigma0(xy[0]).map(y => [Fraction(c * y[0]), yvec2xy(y[1])]);
-        vL.push(xy)
+        vL.push(xy);
     });
     vL = xyList_OvFrac(_.flatten(vL));
     return vL;
@@ -4246,6 +4246,39 @@ function phifgv() {
     document.getElementById("w1w2tok").innerHTML = "&phi;(" + document.getElementById("w1w2tok").innerHTML + ")";
     txt = txt.replace("<div id='wform'></div>", "")
     storefej = "&phi;(" + storefej + ")";
+    inStore(phixy, txt);
+    setTimeout(() => {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+};
+
+function phifgvd0() {
+    var vL = [];
+    $("#shouth .hreg").each(function() {
+        var xy = this.getAttribute('data-reg');
+        var c = this.getAttribute('data-c') * 1;
+        xy = xy2vec(invstr(conjstr(xy)));
+        xy = usigma0(xy[0]).map(y => [Fraction(c * y[0]), invstr(conjstr(yvec2xy(y[1])))]);
+        vL.push(xy);
+    });
+    vL = xyList_OvFrac(_.flatten(vL));
+    return vL;
+}
+
+function phifgvd() {
+    var elem = document.getElementById("shouth");
+    const phixy = phifgvd0();
+    var txt = "<div id='wform'></div>";
+    if (document.getElementById("xymonom").checked)
+        txt += formazxyMonom(phixy);
+    else {
+        txt += formazxyV(phixy, true, true)
+    }
+    elem.innerHTML = txt;
+    document.getElementById("wform").outerHTML = wfejlec;
+    document.getElementById("w1w2tok").innerHTML = "&phi;(" + document.getElementById("w1w2tok").innerHTML + ")";
+    txt = txt.replace("<div id='wform'></div>", "")
+    storefej = "&phi;<sub style='verical-align:-0.6em;'>&dagger;</sub>(" + storefej + ")";
     inStore(phixy, txt);
     setTimeout(() => {
         elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
