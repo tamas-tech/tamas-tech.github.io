@@ -1452,8 +1452,7 @@ function regHighlight(elem) {
                     tx = tx.replaceAll("++", " + ");
                     txt += tx;
                 })
-                if (txt.startsWith(" + "))
-                    txt = txt.slice(3);
+                txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
                 $("#floatkijelzo").css("display", "block").html(txt);
             } else
                 $("#floatkijelzo").css("display", "none");
@@ -1469,8 +1468,7 @@ function regHighlight(elem) {
                     tx = tx.replaceAll("++", " +");
                     txt += tx;
                 })
-                if (txt.startsWith(" + "))
-                    txt = txt.slice(3);
+                txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
                 $("#floatkijelzo").css("display", "block").html(txt);
             } else
                 $("#floatkijelzo").css("display", "none");
@@ -1510,8 +1508,7 @@ function formazShuffle(v, blokk, withid) {
                 txt += c + xy;
         }
     });
-    if (txt.startsWith(" + "))
-        txt = txt.slice(3);
+    txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
     if (blokk && !xy2mon)
         txt = txt.replaceAll('y', 'y|');
     txt = xy2XY(txt);
@@ -1722,8 +1719,7 @@ function genOutW(muv) {
         var txt = formazxyMonom(dst);
     else
         var txt = formazxyV(dst, true, true);
-    if (txt.startsWith(" + "))
-        txt = txt.slice(3);
+    txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
 
     document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
@@ -1863,8 +1859,7 @@ function genTar(muv) {
         var txt = formazxyMonom(dst);
     else
         var txt = formazxyV(dst, true, true);
-    if (txt.startsWith(" + "))
-        txt = txt.slice(3);
+    txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
 
     document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
@@ -2018,13 +2013,21 @@ function xystuffle(s1, s2) {
 function levagElolrol(str, ch, k) {
     if (k <= 0) return str;
     const regex = new RegExp(`^${ch}{1,${k}}`);
-    return str.replace(regex, "");
+    const regexe = new RegExp(`^${ch}{${k}}`);
+    if (regexe.test(str))
+        return str.replace(regex, "");
+    else
+        return "";
 };
 
 function levagVegrol(str, ch, k) {
     if (k <= 0) return str;
     const regex = new RegExp(`${ch}{1,${k}}$`);
-    return str.replace(regex, "");
+    const regexv = new RegExp(`${ch}{${k}}$`);
+    if (regexv.test(str))
+        return str.replace(regex, "");
+    else
+        return "";
 };
 
 function finomConc(s1, s2) {
@@ -2066,8 +2069,8 @@ function concW() {
             var txt = formazxyMonom(dst);
         else
             var txt = formazxyV(dst, true, true);
-        if (txt.startsWith(" + "))
-            txt = txt.slice(3);
+
+        txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
 
         document.getElementById("shouth").innerHTML = wfejlec + txt /* + shouth2zetabtn */ ;
 
@@ -2638,6 +2641,7 @@ function shtuffleW() {
     }
     $("#storeinbtn.dumb").removeClass('dumb');
     $("#wform").removeClass('ans');
+    $('#wform').append('<span class="szamlalo">' + curr_v.length + ' tag</span>');
 };
 
 function shtuffleWans() {
@@ -3113,9 +3117,7 @@ function formazxyV(vL, blokk, withid) {
                     txt += c + xy;
         }
     };
-    if (txt.startsWith(" + "))
-        txt = txt.slice(3);
-
+    txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
     txt = xy2XY(txt);
     return txt;
 };
@@ -3375,8 +3377,7 @@ function reg10With(str) {
             txt += xy;
         };
     });
-    if (txt.startsWith(" + "))
-        txt = txt.slice(3);
+    txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
     txt = "<div id='reg10ov'>" + txt + "</div>"
     let fej = "<span style='display:block;background-color:#bfbfbf4f;;margin-bottom:10px;padding-left:5px;'>(B)-ben: u = " + xy2XYmonom(u) + "&in;&nbsp;&#x1d525;y;&nbsp;m = " + m + ";&nbsp;n = " + n + "</span>";
     return [fej, tbl, txt, shobj];
@@ -3633,8 +3634,7 @@ function formazxyMonom(vL) {
             txt += " <span class='hreg' data-reg=" + xy + " data-c='" + v[0] + "' onclick='regHighlight(this);'>" + (c + xy2XYmonom(xy)) + "</span>"
 
     };
-    if (txt.startsWith(" + "))
-        txt = txt.slice(3);
+    txt = txt.replace(/(\>)( \+ | − )(\<\/)/g, "$1( )$3");
     return txt;
 };
 
@@ -4175,6 +4175,7 @@ function shouth2reg() {
     inStore(vL, txt);
     setTimeout(() => {
         elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('#wform').append('<span class="szamlalo">' + curr_v.length + ' tag</span>');
     }, 50);
 };
 
@@ -4249,6 +4250,7 @@ function phifgv() {
     inStore(phixy, txt);
     setTimeout(() => {
         elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('#wform').append('<span class="szamlalo">' + curr_v.length + ' tag</span>');
     }, 50);
 };
 
@@ -4282,6 +4284,7 @@ function phifgvd() {
     inStore(phixy, txt);
     setTimeout(() => {
         elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('#wform').append('<span class="szamlalo">' + curr_v.length + ' tag</span>');
     }, 50);
 };
 
