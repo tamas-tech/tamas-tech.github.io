@@ -557,21 +557,16 @@ function tglshouth(elem) {
         elem.innerText = "Show";
 };
 
-function par2tort_REGI(id) {
-    var cw = document.getElementById(id).value;
-    if (/\//.test(cw)) {
-        var f1 = cw.split("/")
-        cw = Fraction(f1[0].trim() * 1, f1[1].trim() * 1);
-    } else
-        cw = Fraction(cw * 1);
-    return cw;
-};
-
-
 function par2tort(id) { //fparse alapon
-    var expr = document.getElementById(id).value;
+    var elem = document.getElementById(id);
+    var expr = elem.value;
     expr = expr.replace(/(\d+)C(\d+)/g, "combinations($1,$2)");
-    return Fraction(math.evaluate(expr));
+    var ertek = math.evaluate(expr);
+    if (ertek != 1)
+        $(elem).parent().addClass('notone');
+    else
+        $(elem).parent().removeClass('notone');
+    return Fraction(ertek);
 };
 
 function setMuvelet(indx) {
@@ -583,10 +578,12 @@ function setMuvelet(indx) {
     //$('#shH #cshstselecttarto .jtoggler-btn-wrapper:nth(' + indx + ') input.jtoggler-radio').trigger('change');
 };
 
+
 function setParams() {
     w1conj = document.getElementById("w1conj").checked;
     w1inv = document.getElementById("w1inv").checked;
-    dw1fok = document.getElementById("dw1fok").value * 1;
+    dw1 = document.getElementById("dw1fok");
+    dw1fok = dw1.value * 1;
     dw1conj = document.getElementById("dw1conj").checked;
     dw1inv = document.getElementById("dw1inv").checked;
     dw1fakt = document.getElementById("dw1fakt").checked;
@@ -595,7 +592,8 @@ function setParams() {
 
     w2conj = document.getElementById("w2conj").checked;
     w2inv = document.getElementById("w2inv").checked;
-    dw2fok = document.getElementById("dw2fok").value * 1;
+    dw2 = document.getElementById("dw2fok");
+    dw2fok = dw2.value * 1;
     dw2conj = document.getElementById("dw2conj").checked;
     dw2inv = document.getElementById("dw2inv").checked;
     dw2fakt = document.getElementById("dw2fakt").checked;
@@ -604,13 +602,33 @@ function setParams() {
 
     outconj = document.getElementById("outconj").checked;
     outinv = document.getElementById("outinv").checked;
-    doutfok = document.getElementById("doutfok").value * 1;
+    dwout = document.getElementById("doutfok");
+    doutfok = dwout.value * 1;
     doutconj = document.getElementById("doutconj").checked;
     doutinv = document.getElementById("doutinv").checked;
     doutfakt = document.getElementById("doutfakt").checked;
     doutfakte = document.getElementById("doutfakte").checked;
     woutcoeff = par2tort("woutcoeff");
+
+    if (dw1fok != 0)
+        $(dw1).parent().addClass('notone');
+    else
+        $(dw1).parent().removeClass('notone');
+
+    if (dw2fok != 0)
+        $(dw2).parent().addClass('notone');
+    else
+        $(dw2).parent().removeClass('notone');
+
+    if (doutfok != 0)
+        $(dwout).parent().addClass('notone');
+    else
+        $(dwout).parent().removeClass('notone');
 };
+
+function coeffalarm() {
+
+}
 
 function changeParam() {
     setParams();
@@ -793,77 +811,34 @@ function resetLap() {
     $("#w1coeff").trigger('change');
 };
 
-function setAll() {
-    document.getElementById("w1conj").checked = true;
-    document.getElementById("w1inv").checked = true;
-    document.getElementById("dw1fok").value = '1';
-    document.getElementById("dw1conj").checked = true;
-    document.getElementById("dw1inv").checked = true;
-    document.getElementById("dw1fakt").checked = true;
+function resettbl() {
+    document.getElementById("w1conj").checked = false;
+    document.getElementById("w1inv").checked = false;
+    document.getElementById("dw1fok").value = '0';
+    document.getElementById("dw1conj").checked = false;
+    document.getElementById("dw1inv").checked = false;
+    document.getElementById("dw1fakt").checked = false;
     document.getElementById("dw1fakte").checked = false;
-    document.getElementById("w1coeff").value = "11";
+    document.getElementById("w1coeff").value = "1";
 
-    document.getElementById("w2conj").checked = true;
-    document.getElementById("w2inv").checked = true;
-    document.getElementById("dw2fok").value = '2';
-    document.getElementById("dw2conj").checked = true;
-    document.getElementById("dw2inv").checked = true;
+    document.getElementById("w2conj").checked = false;
+    document.getElementById("w2inv").checked = false;
+    document.getElementById("dw2fok").value = "0";
+    document.getElementById("dw2conj").checked = false;
+    document.getElementById("dw2inv").checked = false;
     document.getElementById("dw2fakt").checked = false;
-    document.getElementById("dw2fakte").checked = true;
-    document.getElementById("w2coeff").value = "1/3";
+    document.getElementById("dw2fakte").checked = false;
+    document.getElementById("w2coeff").value = "1";
 
-    document.getElementById("outconj").checked = true;
-    document.getElementById("outinv").checked = true;
-    document.getElementById("doutfok").value = '1';
-    document.getElementById("doutconj").checked = true;
-    document.getElementById("doutinv").checked = true;
+    document.getElementById("outconj").checked = false;
+    document.getElementById("outinv").checked = false;
+    document.getElementById("doutfok").value = "0";
+    document.getElementById("doutconj").checked = false;
+    document.getElementById("doutinv").checked = false;
     document.getElementById("doutfakt").checked = false;
-    document.getElementById("doutfakte").checked = true;
-    document.getElementById("woutcoeff").value = "-2/7";
-
-    document.getElementById("w1").value = "x";
-    document.getElementById("w2").value = "-yx";
-    //setMuvelet(1);
-
-    $('#regvtarto div.jtoggler-wrapper.jtoggler-wrapper-multistate div.jtoggler-control label.jtoggler-btn-wrapper input.jtoggler-radio:nth(0)').click()
-    $('#cshstselecttarto div.jtoggler-wrapper.jtoggler-wrapper-multistate div.jtoggler-control label.jtoggler-btn-wrapper input.jtoggler-radio:nth(2)').click();
-
-    if (regw == "w1")
-        document.getElementById("calcw2").click();
-
-    store_sign = -1;
-    const signbtn = document.getElementById("setsign");
-    signbtn.innerHTML = "-";
-    document.getElementById("setwform").checked = true;
-
-    document.getElementById("nstore").value = '4';
-    trimStore();
-
-    const tblf = $('table#regtbl.table-hideable tbody tr td.hide-column0')
-    if (!tblf.hasClass("hide-col0"))
-        tblf.trigger("click")
-
-    const hbtn = document.getElementById("hideoutbtn");
-    if (hbtn.innerText == "Hide")
-        tglshouth(hbtn);
-    if (document.getElementById("hsetting").style.display = "none")
-        sbTgl('hsetting')
-
-    const setm = document.getElementById("xymonom");
-    setm.checked = true;
-    set2monom(setm);
-    document.getElementById("xX").checked = true;
-    document.getElementById("setfejlec").checked = true;
-    $("#setdX").val("xyx").trigger("change");
-    $("#setdY").val("-y").trigger("change");
-    document.getElementById("setX").value = 'a';
-    document.getElementById("setY").value = 'b';
-
-    const storbabtn = document.getElementById("storeinbtn");
-    $("#w1coeff").trigger('change');
-    for (var i = 0; i < 4; i++)
-        storbabtn.click();
-    tglStore(document.getElementById("nstore"));
+    document.getElementById("doutfakte").checked = false;
+    document.getElementById("woutcoeff").value = "1";
+    setParams();
 };
 
 function cancelBack() {
@@ -4343,7 +4318,7 @@ function shouthKimutatas() {
         kmVecs.push(vl);
     });
     const n = c.length;
-    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td>C</td>";
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;background-color:inherit;'><tr><td>C</td>";
     for (var i = 0; i < n; i++)
         tbl += "<td onclick='showVecs(this," + i + ",true)'>" + c[i] + "</td>";
     tbl += "<td style='font-weight:800;'>&sum;</td></tr><tr><td>#</td>";
@@ -4471,7 +4446,7 @@ function shouthYwX() {
     const ny = Ywx.length;
     const nx = ywX.length;
     const p = '<input type="checkbox" id="ywxlevag" onchange="setYwXlevag(this);" style="height:20px;width:20px;"></br>'
-    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>y<sup>i</sup>...</td>";
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;background-color:inherit;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>y<sup>i</sup>...</td>";
     for (var i = 0; i < ny; i++)
         tbl += "<td onclick='showVecsY(this," + Ywx[i] + ")'>" + Ywx[i] + "</td>";
     tbl += "</tr><tr><td>...x<sup>j</sup></td>";
@@ -4588,7 +4563,7 @@ function shouthXwY() {
     const ny = Ywx.length;
     const nx = ywX.length;
     const p = '<input type="checkbox" id="xwylevag" onchange="setXwYlevag(this);" style="height:20px;width:20px;"></br>'
-    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>x<sup>i</sup>...</td>";
+    tbl = "<table id='kmtbl' class='table-hideable' style='font-family:Katex_Math;background-color:inherit;'><tr><td rowspan='2' style='background-color: #555;'>" + p + "</td><td>x<sup>i</sup>...</td>";
     for (var i = 0; i < ny; i++)
         tbl += "<td onclick='showVecsYr(this," + Ywx[i] + ")'>" + Ywx[i] + "</td>";
     tbl += "</tr><tr><td>...y<sup>j</sup></td>";
@@ -8184,6 +8159,9 @@ $(document).ready(function() {
         nerd_tizedesek = $(this).prop('value');
     });
     $('#reccsora button').on('click', function(event) {
+        event.stopPropagation();
+    });
+    $('#resettbl').on('click', function(event) {
         event.stopPropagation();
     });
     document.getElementById('fileNerd')
