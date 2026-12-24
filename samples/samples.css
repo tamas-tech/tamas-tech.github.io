@@ -2826,6 +2826,16 @@ span.kepletvalaszto.selected {
     border-radius: 5px;
 }
 
+#resettbl {
+    vertical-align: middle;
+    margin-left: 10px;
+    padding: 3px 5px;
+    width: fit-content;
+    font-size: 15px;
+    background-color: #c7ff2c;
+    border-radius: 5px;
+}
+
 #shoutstore .hreg {
     cursor: pointer;
 }
@@ -2945,6 +2955,10 @@ span.kepletvalaszto.selected {
     border: 1px solid #797979;
     padding: 5px;
     background-color: #d2d2d2;
+}
+
+#regtbl tr td.notone {
+    background-color: #c7ff2c
 }
 
 .storefej {
