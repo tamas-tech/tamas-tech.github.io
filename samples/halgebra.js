@@ -1,4 +1,4 @@
-//const nerdamer = require("../tools/nerdamer/nerdamer.core"); v
+//const nerdamer = require("../tools/nerdamer/nerdamer.core");
 
 function HideColumnIndex0() {
     var $el = $(this);
