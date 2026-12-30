@@ -4195,13 +4195,65 @@ function shouth2vec() {
     //closeTableRow_det2();
 };
 
-function phifgv0() {
+function phifgv0REGI() {
     var vL = [];
     $("#shouth .hreg").each(function() {
         var xy = this.getAttribute('data-reg');
         var c = this.getAttribute('data-c') * 1;
         xy = xy2vec(xy);
         xy = usigma0(xy[0]).map(y => [Fraction(c * y[0]), yvec2xy(y[1])]);
+        vL.push(xy);
+    });
+    vL = xyList_OvFrac(_.flatten(vL));
+    return vL;
+}
+
+/**
+ * Kiszámítja egyetlen szó (string) phi-képét: phi(x) = x + y, phi(y) = -y.
+ * @param {string} word - Pl. "xyx" (az üres szó "" az 1-nek felel meg)
+ * @returns {Array<[Fraction, string]>} - [[coeff, word], ...] formátumban
+ */
+function phiWord(word) {
+    let result = new Map([
+        ["", new Fraction(1)]
+    ]);
+
+    for (const char of word) {
+        const next = new Map();
+
+        for (const [prefix, coeff] of result.entries()) {
+            if (char === "x") {
+                // phi(x) = x + y
+                const wx = prefix + "x";
+                const wy = prefix + "y";
+
+                next.set(wx, (next.get(wx) || new Fraction(0)).add(coeff));
+                next.set(wy, (next.get(wy) || new Fraction(0)).add(coeff));
+            } else if (char === "y") {
+                // phi(y) = -y
+                const wy = prefix + "y";
+                next.set(wy, (next.get(wy) || new Fraction(0)).sub(coeff));
+            }
+        }
+        result = next;
+    }
+
+    // Visszaalakítás [[Fraction, string], ...] vektor-vektor formátumba
+    const output = [];
+    for (const [w, c] of result.entries()) {
+        if (!c.equals(0)) {
+            output.push([c, w]);
+        }
+    }
+    return output;
+};
+
+function phifgv0() {
+    var vL = [];
+    $("#shouth .hreg").each(function() {
+        var xy = this.getAttribute('data-reg');
+        var c = this.getAttribute('data-c') * 1;
+        xy = phiWord(xy).map(y => [Fraction(y[0].mul(c)), y[1]]);;
         vL.push(xy);
     });
     vL = xyList_OvFrac(_.flatten(vL));
@@ -4229,13 +4281,25 @@ function phifgv() {
     }, 50);
 };
 
-function phifgvd0() {
+function phifgvd0REGI() {
     var vL = [];
     $("#shouth .hreg").each(function() {
         var xy = this.getAttribute('data-reg');
         var c = this.getAttribute('data-c') * 1;
         xy = xy2vec(invstr(conjstr(xy)));
         xy = usigma0(xy[0]).map(y => [Fraction(c * y[0]), invstr(conjstr(yvec2xy(y[1])))]);
+        vL.push(xy);
+    });
+    vL = xyList_OvFrac(_.flatten(vL));
+    return vL;
+}
+
+function phifgvd0() {
+    var vL = [];
+    $("#shouth .hreg").each(function() {
+        var xy = this.getAttribute('data-reg');
+        var c = this.getAttribute('data-c') * 1;
+        xy = phiWord(invstr(conjstr(xy))).map(y => [Fraction(y[0].mul(c)), invstr(conjstr(y[1]))]);;
         vL.push(xy);
     });
     vL = xyList_OvFrac(_.flatten(vL));
