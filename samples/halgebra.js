@@ -4195,6 +4195,39 @@ function shouth2vec() {
     //closeTableRow_det2();
 };
 
+function shouth2thetac0() {
+    var vL = [];
+    const C = Fraction(document.getElementById("outderc").value);
+    $("#shouth .hreg").each(function() {
+        var xy = this.getAttribute('data-reg');
+        var c = this.getAttribute('data-c') * 1;
+        vL.push([c, xy]);
+    });
+    return quasiTheta(C, vL);
+};
+
+function shouth2thetac() {
+    var elem = document.getElementById("shouth");
+    const C = document.getElementById("outderc").value;
+    const thetaxy = shouth2thetac0();
+    var txt = "<div id='wform'></div>";
+    if (document.getElementById("xymonom").checked)
+        txt += formazxyMonom(thetaxy);
+    else {
+        txt += formazxyV(thetaxy, true, true)
+    }
+    elem.innerHTML = txt;
+    document.getElementById("wform").outerHTML = wfejlec;
+    document.getElementById("w1w2tok").innerHTML = "&Theta;<sup>(" + C + ")</sup>(" + document.getElementById("w1w2tok").innerHTML + ")";
+    txt = txt.replace("<div id='wform'></div>", "")
+    storefej = "&Theta;<sup>(" + C + ")</sup>(" + storefej + ")";
+    inStore(thetaxy, txt);
+    setTimeout(() => {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('#wform').append('<span class="szamlalo">' + curr_v.length + ' tag</span>');
+    }, 50);
+};
+
 function phifgv0REGI() {
     var vL = [];
     $("#shouth .hreg").each(function() {
